@@ -147,13 +147,15 @@ export default function InstitutionalBuySidePage({ params }: { params: Promise<{
               </div>
             ))}
           </div>
-          <div className="mt-20 md:mt-24 mx-auto max-w-[560px]">
+          <div className="mt-20 md:mt-24 mx-auto max-w-[820px]">
             <SectorPipeline
               labels={{
                 accounting: t('hero.illustration.accounting'),
                 insurance: t('hero.illustration.insurance'),
                 lending: t('hero.illustration.lending'),
                 tourism: t('hero.illustration.tourism'),
+                manufacturing: t('hero.illustration.manufacturing'),
+                farming: t('hero.illustration.farming'),
               }}
               doneLabel={t('hero.illustration.done')}
               ariaLabel={t('hero.illustration.aria')}

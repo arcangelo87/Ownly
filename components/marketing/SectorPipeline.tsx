@@ -3,17 +3,26 @@
 import { useEffect, useRef, useState } from 'react';
 
 interface SectorPipelineProps {
-  labels: { accounting: string; insurance: string; lending: string; tourism: string };
+  labels: {
+    accounting: string;
+    insurance: string;
+    lending: string;
+    tourism: string;
+    manufacturing: string;
+    farming: string;
+  };
   doneLabel: string;
   ariaLabel: string;
 }
 
-const PIPE = 'M44 120 C70 84 104 86 124 98 C150 112 176 84 198 112 C226 100 252 92 276 112';
+const PIPE = 'M44 120 C70 84 104 86 124 98 C150 112 176 84 198 112 C226 100 252 92 276 112 C304 96 330 90 358 110 C388 96 420 92 450 112';
 const NODES: [number, number][] = [
   [44, 120],
   [124, 98],
   [198, 112],
   [276, 112],
+  [358, 110],
+  [450, 112],
 ];
 const TRAVEL_MS = 3600;
 const START_MS = 1100; // after the hero text has faded in
@@ -23,7 +32,7 @@ const accent = { stroke: 'var(--color-terracotta)' };
 const line = { fill: 'none', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 const fine = { ...ink, strokeWidth: 0.8 };
 
-// Hero illustration for the homepage: four sectors on a desk, joined by a
+// Homepage illustration: six sectors on a desk, joined by a
 // pipeline. A marker travels the line once and each sector it reaches is
 // inked in and ticked. Start states live in globals.css (.sector-pipeline)
 // and only apply with scripting on and motion allowed, so crawlers, no-JS and
@@ -87,13 +96,13 @@ export function SectorPipeline({ labels, doneLabel, ariaLabel }: SectorPipelineP
   return (
     <svg
       ref={ref}
-      viewBox="0 76 320 162"
+      viewBox="0 76 510 162"
       role="img"
       aria-label={ariaLabel}
       className="sector-pipeline w-full h-auto overflow-visible"
       {...(playing ? { 'data-playing': '' } : {})}
     >
-      <path d="M8 182 H312" style={{ ...ink, strokeWidth: 1.2 }} />
+      <path d="M8 182 H502" style={{ ...ink, strokeWidth: 1.2 }} />
 
       <g data-obj {...on(0)}>
         <path d="M14 180 L44 172 L74 180 V142 L44 134 L14 142 Z" style={{ ...line, ...ink }} />
@@ -131,6 +140,22 @@ export function SectorPipeline({ labels, doneLabel, ariaLabel }: SectorPipelineP
         {label(276, labels.tourism)}
       </g>
 
+      <g data-obj {...on(4)}>
+        <path d="M358 145 a13 13 0 1 0 .1 0 M358 153 a5 5 0 1 0 .1 0" style={{ ...line, ...ink }} />
+        <path d="M371.0 158.0 L376.0 158.0 M367.2 167.2 L370.7 170.7 M358.0 171.0 L358.0 176.0 M348.8 167.2 L345.3 170.7 M345.0 158.0 L340.0 158.0 M348.8 148.8 L345.3 145.3 M358.0 145.0 L358.0 140.0 M367.2 148.8 L370.7 145.3" style={{ ...line, ...ink, strokeWidth: 3, strokeLinecap: 'butt' }} />
+        <path d="M384 165 a7 7 0 1 0 .1 0" style={{ ...line, ...ink, strokeWidth: 1.2 }} />
+        <path d="M390.1 175.5 L392.7 177.0 M384.0 179.0 L384.0 182.0 M377.9 175.5 L375.3 177.0 M377.9 168.5 L375.3 167.0 M384.0 165.0 L384.0 162.0 M390.1 168.5 L392.7 167.0" style={{ ...line, ...ink, strokeWidth: 2.4, strokeLinecap: 'butt' }} />
+        {label(366, labels.manufacturing)}
+      </g>
+
+      <g data-obj {...on(5)}>
+        <path d="M420 180 Q446 170 472 180 M432 180 Q452 173 476 180" style={{ ...fine, fill: 'none' }} />
+        <path d="M452 180 V130 M462 180 V120 M472 180 V130" style={{ ...line, ...ink }} />
+        <path d="M452 134 l-4 -5 M452 134 l4 -5 M452 142 l-4 -5 M452 142 l4 -5 M462 124 l-4 -5 M462 124 l4 -5 M462 132 l-4 -5 M462 132 l4 -5 M462 140 l-4 -5 M462 140 l4 -5 M472 134 l-4 -5 M472 134 l4 -5 M472 142 l-4 -5 M472 142 l4 -5" style={{ ...line, ...ink, strokeWidth: 1.2 }} />
+        <path d="M424 134 a8 8 0 1 0 .1 0" style={{ ...line, ...accent, strokeWidth: 1.2 }} />
+        {label(450, labels.farming)}
+      </g>
+
       <path data-pipe d={PIPE} style={{ ...accent, fill: 'none', strokeWidth: 1.4, strokeDasharray: '3 4' }} />
 
       {NODES.map(([x, y], i) => (
@@ -148,7 +173,7 @@ export function SectorPipeline({ labels, doneLabel, ariaLabel }: SectorPipelineP
       <text
         data-done
         {...on(NODES.length)}
-        x={160}
+        x={255}
         y={232}
         fontSize={11}
         fontWeight={600}
