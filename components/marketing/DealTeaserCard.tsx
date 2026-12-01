@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export type SectorIconKey = 'accounting' | 'insurance' | 'lending' | 'tourism' | 'other';
+export type SectorIconKey = 'accounting' | 'insurance' | 'lending' | 'tourism' | 'farming' | 'other';
 
 export interface DealTeaser {
   key: string;
@@ -35,6 +35,7 @@ function SectorIcon({ icon }: { icon: SectorIconKey }) {
     insurance: 'M3 14 Q14 0 25 14 Q19.5 10 14 14 Q8.5 10 3 14 M14 4 V22 q0 3 -3 3 q-2 0 -2 -2',
     lending: 'M5 24 L7 4 L21 5.5 L19 25.5 Z M9 18 q2 -4 3.5 -0.5 q1.5 3.5 3 -1',
     tourism: 'M14 3 a3 3 0 1 0 .1 0 M14 9 L9 16 L14 25 L19 16 Z M17 6 H26 M23 6 v3',
+    farming: 'M10 25 V9 M16 25 V5 M22 25 V9 M10 13 l-3 -3 M10 13 l3 -3 M16 9 l-3 -3 M16 9 l3 -3 M16 15 l-3 -3 M16 15 l3 -3 M22 13 l-3 -3 M22 13 l3 -3 M3 25 Q14 20 25 25',
     other: 'M4 10 H24 V24 H4 Z M10 10 V6 H18 V10 M4 16 H24',
   };
   return (
