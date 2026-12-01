@@ -1000,10 +1000,8 @@
       "item2Desc": "Generic multiples do not capture what your business is actually worth.",
       "item3Label": "Wrong buyers",
       "item3Desc": "Most inbound interest is unqualified and wastes your time.",
-      "item4Label": "Generic advisors",
-      "item4Desc": "Few advisors understand accounting, insurance or lending economics well enough to represent you properly.",
-      "item5Label": "No time to spare",
-      "item5Desc": "You are still running the business while trying to sell it."
+      "item4Label": "No time to spare",
+      "item4Desc": "You are still running the business while trying to sell it."
     },
     "howItWorks": {
       "heading": "How it works",

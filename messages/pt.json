@@ -735,10 +735,8 @@
       "item2Desc": "Múltiplos genéricos não captam o verdadeiro valor do seu negócio.",
       "item3Label": "Compradores errados",
       "item3Desc": "A maioria do interesse recebido não é qualificado e desperdiça o seu tempo.",
-      "item4Label": "Consultores generalistas",
-      "item4Desc": "Poucos consultores conhecem a economia da contabilidade, dos seguros ou do crédito o suficiente para o representar corretamente.",
-      "item5Label": "Sem tempo a perder",
-      "item5Desc": "Continua a gerir o negócio enquanto tenta vendê-lo."
+      "item4Label": "Sem tempo a perder",
+      "item4Desc": "Continua a gerir o negócio enquanto tenta vendê-lo."
     },
     "howItWorks": {
       "heading": "Como funciona",
