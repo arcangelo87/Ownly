@@ -24,7 +24,7 @@ export function Reveal({ children, className }: RevealProps) {
           observer.disconnect();
         }
       },
-      { rootMargin: '0px 0px -10% 0px' },
+      { rootMargin: '0px 0px -20% 0px' },
     );
     observer.observe(el);
     return () => observer.disconnect();
