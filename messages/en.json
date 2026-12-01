@@ -1222,7 +1222,7 @@
       "item1Label": "Recurring pipeline",
       "item1Desc": "Not a one-off search. Ongoing, off-market deal flow matched to your mandate.",
       "item2Label": "Specialist, not generic",
-      "item2Desc": "We learn a sector's economics before we screen a single deal. We started with accounting, insurance and lending. Tell us where you're looking.",
+      "item2Desc": "We learn a sector's economics before we screen a single deal.",
       "item3Label": "Screened before you see it",
       "item3Desc": "Every deal is checked against your mandate before it reaches you."
     },
@@ -1233,9 +1233,7 @@
       "item2Label": "Noisy inbound",
       "item2Desc": "Most inbound opportunities are unqualified or not seriously for sale.",
       "item3Label": "One-off searches",
-      "item3Desc": "Most advisors run a single mandate, not a repeatable pipeline.",
-      "item4Label": "Confidentiality risk",
-      "item4Desc": "Competitors and the market finding out before a deal is ready to announce."
+      "item3Desc": "Most advisors run a single mandate, not a repeatable pipeline."
     },
     "howItWorks": {
       "heading": "How it works",

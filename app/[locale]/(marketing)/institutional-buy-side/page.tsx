@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { Repeat, Target, Building2, Inbox, RefreshCw, EyeOff, ClipboardList, Search, ShieldCheck } from 'lucide-react';
+import { Repeat, Target, Building2, Inbox, RefreshCw, ClipboardList, Search, ShieldCheck } from 'lucide-react';
 import { IconCircle } from '@/components/marketing/IconCircle';
 import { Reveal } from '@/components/marketing/Reveal';
 import { revealDelay } from '@/components/marketing/revealDelay';
@@ -38,7 +38,6 @@ export default function InstitutionalBuySidePage({ params }: { params: Promise<{
     { icon: Building2, label: t('problem.item1Label'), desc: t('problem.item1Desc') },
     { icon: Inbox, label: t('problem.item2Label'), desc: t('problem.item2Desc') },
     { icon: RefreshCw, label: t('problem.item3Label'), desc: t('problem.item3Desc') },
-    { icon: EyeOff, label: t('problem.item4Label'), desc: t('problem.item4Desc') },
   ];
 
   const steps = [
@@ -108,12 +107,12 @@ export default function InstitutionalBuySidePage({ params }: { params: Promise<{
 
       {/* ── The problem ── */}
       <section className="py-24 md:py-32 px-6 bg-[var(--color-surface)]">
-        <Reveal className="mx-auto max-w-3xl text-center">
+        <Reveal className="mx-auto max-w-5xl text-center">
           <h2 data-reveal-item className="font-[family-name:var(--font-serif)] text-[26px] md:text-[30px] font-semibold tracking-[-0.02em] text-[var(--color-text)] mb-1">
             {t('problem.heading')}
           </h2>
           <div data-reveal-item className="w-8 h-[3px] bg-[var(--color-terracotta)] mx-auto mb-16" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-12 max-w-[640px] mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-12 max-w-[880px] mx-auto">
             {problems.map(({ icon, label, desc }, i) => (
               <div key={label} data-reveal-item style={revealDelay(i + 1)} className="flex items-start gap-4 text-left">
                 <IconCircle icon={icon} variant="bg" size={48} />

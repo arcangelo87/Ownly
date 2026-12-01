@@ -943,7 +943,7 @@
       "item1Label": "Pipeline recorrente",
       "item1Desc": "Não é uma pesquisa pontual. Um fluxo contínuo de negócios fora de mercado, alinhado com o seu mandato.",
       "item2Label": "Especialistas, não generalistas",
-      "item2Desc": "Conhecemos a economia de cada setor antes de analisar um único negócio. Começámos pela contabilidade, seguros e crédito. Diga-nos onde está a procurar.",
+      "item2Desc": "Conhecemos a economia de cada setor antes de analisar um único negócio.",
       "item3Label": "Analisado antes de chegar a si",
       "item3Desc": "Cada negócio é verificado face ao seu mandato antes de lhe ser apresentado."
     },
@@ -954,9 +954,7 @@
       "item2Label": "Oportunidades sem qualidade",
       "item2Desc": "A maioria das oportunidades que chegam não está qualificada ou não está verdadeiramente à venda.",
       "item3Label": "Pesquisas pontuais",
-      "item3Desc": "A maioria dos assessores trabalha um mandato de cada vez, não um pipeline repetível.",
-      "item4Label": "Risco de confidencialidade",
-      "item4Desc": "A concorrência e o mercado saberem do negócio antes de estar pronto para ser anunciado."
+      "item3Desc": "A maioria dos assessores trabalha um mandato de cada vez, não um pipeline repetível."
     },
     "howItWorks": {
       "heading": "Como funciona",
