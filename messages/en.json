@@ -1212,9 +1212,8 @@
         "insurance": "Insurance",
         "lending": "Lending",
         "tourism": "Tourism",
-        "done": "5 sectors screened, ready for your mandate",
-        "aria": "Accounting, insurance, lending, tourism and manufacturing businesses, each screened as they move through a pipeline",
-        "manufacturing": "Manufacturing"
+        "done": "4 sectors screened, ready for your mandate",
+        "aria": "Accounting, insurance, lending and tourism businesses, each screened as they move through a pipeline"
       }
     },
     "whyUs": {
@@ -1275,8 +1274,7 @@
         "accounting": "Accounting",
         "insurance": "Insurance",
         "lending": "Lending",
-        "tourism": "Tourism",
-        "manufacturing": "Manufacturing"
+        "tourism": "Tourism"
       }
     }
   },

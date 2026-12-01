@@ -4,7 +4,7 @@ import { formatEbitda, formatExactPrice, formatRevenue } from '@/lib/format';
 import { DealTeaserCard, type DealTeaser } from '@/components/marketing/DealTeaserCard';
 import { DealMarquee } from '@/components/marketing/DealMarquee';
 
-const SECTORS = ['accounting', 'insurance', 'lending', 'tourism', 'manufacturing'] as const;
+const SECTORS = ['accounting', 'insurance', 'lending', 'tourism'] as const;
 type Sector = (typeof SECTORS)[number];
 
 type Listing = {
@@ -21,7 +21,7 @@ type Listing = {
 
 // Accounting, insurance and lending live under professional_services (or
 // elsewhere) in the listings table, so they are recognised by title.
-// Tourism and manufacturing map from the sector column.
+// Tourism maps from the sector column.
 const TITLE_RULES: [Sector, RegExp][] = [
   ['accounting', /accounting|bookkeeping|payroll|\btax\b|contabil/i],
   ['insurance', /insurance|seguro|assicura/i],
@@ -29,7 +29,6 @@ const TITLE_RULES: [Sector, RegExp][] = [
 ];
 const SECTOR_RULES: Record<string, Sector> = {
   hospitality_tourism: 'tourism',
-  manufacturing: 'manufacturing',
 };
 
 function classify(l: Listing): Sector | null {
@@ -37,7 +36,7 @@ function classify(l: Listing): Sector | null {
   return (l.sector && SECTOR_RULES[l.sector]) || null;
 }
 
-// Every live listing in one of the five homepage sectors goes in the
+// Every live listing in one of the four homepage sectors goes in the
 // carousel, newest first within each sector, interleaved so neighbouring
 // cards come from different sectors. The loop shows each one in turn.
 export async function HeroDeals({ locale }: { locale: string }) {
@@ -80,6 +79,7 @@ export async function HeroDeals({ locale }: { locale: string }) {
       ebitda: formatEbitda(l.ebitda_margin),
       dealSize: formatExactPrice(l.asking_price_exact, l.asking_price),
       href: `/${locale}/deals/${l.slug}`,
+      newTab: true,
     };
   });
 

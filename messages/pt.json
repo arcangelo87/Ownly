@@ -933,9 +933,8 @@
         "insurance": "Seguros",
         "lending": "Crédito",
         "tourism": "Turismo",
-        "done": "5 setores analisados, prontos para o seu mandato",
-        "aria": "Empresas de contabilidade, seguros, crédito, turismo e indústria, cada uma analisada ao passar pelo pipeline",
-        "manufacturing": "Indústria"
+        "done": "4 setores analisados, prontos para o seu mandato",
+        "aria": "Empresas de contabilidade, seguros, crédito e turismo, cada uma analisada ao passar pelo pipeline"
       }
     },
     "whyUs": {
@@ -996,8 +995,7 @@
         "accounting": "Contabilidade",
         "insurance": "Seguros",
         "lending": "Crédito",
-        "tourism": "Turismo",
-        "manufacturing": "Indústria"
+        "tourism": "Turismo"
       }
     }
   },

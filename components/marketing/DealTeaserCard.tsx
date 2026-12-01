@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export type SectorIconKey = 'accounting' | 'insurance' | 'lending' | 'tourism' | 'manufacturing' | 'other';
+export type SectorIconKey = 'accounting' | 'insurance' | 'lending' | 'tourism' | 'other';
 
 export interface DealTeaser {
   key: string;
@@ -12,6 +12,7 @@ export interface DealTeaser {
   ebitda: string;
   dealSize: string;
   href?: string;
+  newTab?: boolean;
 }
 
 interface DealTeaserCardProps {
@@ -34,8 +35,6 @@ function SectorIcon({ icon }: { icon: SectorIconKey }) {
     insurance: 'M3 14 Q14 0 25 14 Q19.5 10 14 14 Q8.5 10 3 14 M14 4 V22 q0 3 -3 3 q-2 0 -2 -2',
     lending: 'M5 24 L7 4 L21 5.5 L19 25.5 Z M9 18 q2 -4 3.5 -0.5 q1.5 3.5 3 -1',
     tourism: 'M14 3 a3 3 0 1 0 .1 0 M14 9 L9 16 L14 25 L19 16 Z M17 6 H26 M23 6 v3',
-    manufacturing:
-      'M14 8 a6 6 0 1 0 .1 0 M14 4 V7 M14 21 V24 M4 14 H7 M21 14 H24 M7 7 L9 9 M19 19 L21 21 M21 7 L19 9 M7 21 L9 19 M14 12 a2 2 0 1 0 .1 0',
     other: 'M4 10 H24 V24 H4 Z M10 10 V6 H18 V10 M4 16 H24',
   };
   return (
@@ -78,7 +77,11 @@ export function DealTeaserCard({ deal, labels }: DealTeaserCardProps) {
   const className =
     'flex flex-col gap-4 text-left bg-[var(--color-bg)] border border-[var(--color-border)] rounded-md p-5 h-full transition-colors';
   return deal.href ? (
-    <Link href={deal.href} className={`${className} hover:border-[var(--color-accent)]`}>
+    <Link
+      href={deal.href}
+      className={`${className} hover:border-[var(--color-accent)]`}
+      {...(deal.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    >
       {body}
     </Link>
   ) : (
