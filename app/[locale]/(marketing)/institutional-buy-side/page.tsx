@@ -6,6 +6,7 @@ import { IconCircle } from '@/components/marketing/IconCircle';
 import { Reveal } from '@/components/marketing/Reveal';
 import { revealDelay } from '@/components/marketing/revealDelay';
 import { RollingWord } from '@/components/marketing/RollingWord';
+import { SectorPipeline } from '@/components/marketing/SectorPipeline';
 import { FaqAccordion } from '@/components/marketing/FaqAccordion';
 import { ExpandableInstitutionalForm } from '@/components/marketing/ExpandableInstitutionalForm';
 import { pageMetadata } from '@/lib/seo/metadata';
@@ -54,7 +55,7 @@ export default function InstitutionalBuySidePage({ params }: { params: Promise<{
   return (
     <>
       {/* ── Hero ── */}
-      <section className="py-28 md:py-40 px-6 text-center bg-[var(--color-surface)]">
+      <section className="pt-16 md:pt-24 pb-16 md:pb-24 px-6 text-center bg-[var(--color-surface)]">
         <div className="mx-auto max-w-2xl reveal-load">
           <p style={revealDelay(0)} className="text-[11px] font-bold tracking-[0.12em] uppercase text-[var(--color-muted)] mb-5">
             {t('hero.eyebrow')}
@@ -78,6 +79,18 @@ export default function InstitutionalBuySidePage({ params }: { params: Promise<{
             {t('hero.cta')}
           </Link>
           <p style={revealDelay(4)} className="mt-4 text-[13px] text-[var(--color-muted)]">{t('hero.note')}</p>
+          <div style={revealDelay(5)} className="mt-8 md:mt-10 mx-auto max-w-[560px]">
+            <SectorPipeline
+              labels={{
+                accounting: t('hero.illustration.accounting'),
+                insurance: t('hero.illustration.insurance'),
+                lending: t('hero.illustration.lending'),
+                tourism: t('hero.illustration.tourism'),
+              }}
+              doneLabel={t('hero.illustration.done')}
+              ariaLabel={t('hero.illustration.aria')}
+            />
+          </div>
         </div>
       </section>
 

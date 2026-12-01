@@ -927,7 +927,15 @@
       "h1Emphasis": "Nós construímos o seu pipeline.",
       "sub": "As melhores empresas raramente chegam ao mercado. Nós encontramo-las, analisamo-las e apresentamo-las como um pipeline recorrente, não como uma pesquisa pontual.",
       "cta": "Fale connosco sobre o seu mandato",
-      "note": "Demora 2 minutos. Respondemos em 48 horas."
+      "note": "Demora 2 minutos. Respondemos em 48 horas.",
+      "illustration": {
+        "accounting": "Contabilidade",
+        "insurance": "Seguros",
+        "lending": "Crédito",
+        "tourism": "Turismo",
+        "done": "4 setores analisados, prontos para o seu mandato",
+        "aria": "Empresas de contabilidade, seguros, crédito e turismo, cada uma analisada ao passar pelo pipeline"
+      }
     },
     "whyUs": {
       "heading": "Porquê trabalhar com o Manto?",
