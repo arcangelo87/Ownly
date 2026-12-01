@@ -32,7 +32,8 @@ const accent = { stroke: 'var(--color-terracotta)' };
 const line = { fill: 'none', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 const fine = { ...ink, strokeWidth: 0.8 };
 
-// Homepage illustration: six sectors on a desk, joined by a
+// Homepage illustration: six sectors (drawn in one order, placed in another
+// via translate so neighbouring sectors read as a mix) on a desk, joined by a
 // pipeline. A marker travels the line once and each sector it reaches is
 // inked in and ticked. Start states live in globals.css (.sector-pipeline)
 // and only apply with scripting on and motion allowed, so crawlers, no-JS and
@@ -104,14 +105,14 @@ export function SectorPipeline({ labels, doneLabel, ariaLabel }: SectorPipelineP
     >
       <path d="M8 182 H502" style={{ ...ink, strokeWidth: 1.2 }} />
 
-      <g data-obj {...on(0)}>
+      <g data-obj {...on(1)} transform="translate(80 0)">
         <path d="M14 180 L44 172 L74 180 V142 L44 134 L14 142 Z" style={{ ...line, ...ink }} />
         <path d="M44 134 V172" style={{ ...line, ...ink, strokeWidth: 1.2 }} />
         <path d="M20 150 l18 -5 M20 157 l18 -5 M20 164 l18 -5 M50 145 l18 5 M50 152 l18 5 M50 159 l18 5" style={fine} />
         {label(44, labels.accounting)}
       </g>
 
-      <g data-obj {...on(1)}>
+      <g data-obj {...on(3)} transform="translate(152 0)">
         <path d="M96 142 Q124 104 152 142" style={{ ...line, ...ink }} />
         <path
           d="M96 142 Q103 136 110 142 Q117 136 124 142 Q131 136 138 142 Q145 136 152 142"
@@ -122,7 +123,7 @@ export function SectorPipeline({ labels, doneLabel, ariaLabel }: SectorPipelineP
         {label(124, labels.insurance)}
       </g>
 
-      <g data-obj {...on(2)}>
+      <g data-obj {...on(5)} transform="translate(246 0)">
         <path d="M176 180 L182 128 L220 132 L214 184 Z" style={{ ...line, ...ink }} />
         <path d="M186 140 l26 3 M185 148 l26 3 M184 156 l20 2" style={fine} />
         <path d="M188 170 q4 -8 7 -1 q3 7 6 -2 q3 -6 7 0" style={{ ...line, ...accent, strokeWidth: 1.4 }} />
@@ -130,7 +131,7 @@ export function SectorPipeline({ labels, doneLabel, ariaLabel }: SectorPipelineP
         {label(204, labels.lending)}
       </g>
 
-      <g data-obj {...on(3)}>
+      <g data-obj {...on(0)} transform="translate(-232 0)">
         <path d="M276 128 a6 6 0 1 0 .1 0" style={{ ...line, ...ink }} />
         <path d="M282 134 H304 M296 134 v6 M302 134 v5" style={{ ...line, ...ink }} />
         <path d="M274 140 L264 160 L274 180 L284 160 Z" style={{ ...line, ...ink }} />
@@ -140,7 +141,7 @@ export function SectorPipeline({ labels, doneLabel, ariaLabel }: SectorPipelineP
         {label(276, labels.tourism)}
       </g>
 
-      <g data-obj {...on(4)}>
+      <g data-obj {...on(2)} transform="translate(-162 0)">
         <path d="M358 145 a13 13 0 1 0 .1 0 M358 153 a5 5 0 1 0 .1 0" style={{ ...line, ...ink }} />
         <path d="M371.0 158.0 L376.0 158.0 M367.2 167.2 L370.7 170.7 M358.0 171.0 L358.0 176.0 M348.8 167.2 L345.3 170.7 M345.0 158.0 L340.0 158.0 M348.8 148.8 L345.3 145.3 M358.0 145.0 L358.0 140.0 M367.2 148.8 L370.7 145.3" style={{ ...line, ...ink, strokeWidth: 3, strokeLinecap: 'butt' }} />
         <path d="M384 165 a7 7 0 1 0 .1 0" style={{ ...line, ...ink, strokeWidth: 1.2 }} />
@@ -148,7 +149,7 @@ export function SectorPipeline({ labels, doneLabel, ariaLabel }: SectorPipelineP
         {label(366, labels.manufacturing)}
       </g>
 
-      <g data-obj {...on(5)}>
+      <g data-obj {...on(4)} transform="translate(-84 0)">
         <path d="M420 180 Q446 170 472 180 M432 180 Q452 173 476 180" style={{ ...fine, fill: 'none' }} />
         <path d="M452 180 V130 M462 180 V120 M472 180 V130" style={{ ...line, ...ink }} />
         <path d="M452 134 l-4 -5 M452 134 l4 -5 M452 142 l-4 -5 M452 142 l4 -5 M462 124 l-4 -5 M462 124 l4 -5 M462 132 l-4 -5 M462 132 l4 -5 M462 140 l-4 -5 M462 140 l4 -5 M472 134 l-4 -5 M472 134 l4 -5 M472 142 l-4 -5 M472 142 l4 -5" style={{ ...line, ...ink, strokeWidth: 1.2 }} />
