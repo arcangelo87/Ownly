@@ -3,20 +3,19 @@
 import { useEffect, useRef, useState } from 'react';
 
 interface SectorPipelineProps {
-  labels: { accounting: string; insurance: string; lending: string; tourism: string };
+  labels: { accounting: string; insurance: string; lending: string; tourism: string; manufacturing: string };
   doneLabel: string;
   ariaLabel: string;
 }
 
-const PIPE = 'M44 120 C70 84 104 86 124 98 C150 112 176 84 198 112 C226 100 252 92 276 112';
+const PIPE = 'M44 120 C70 84 104 86 124 98 C150 112 176 84 198 112 C226 100 252 92 276 112 C304 96 330 90 358 110';
 const NODES: [number, number][] = [
   [44, 120],
   [124, 98],
   [198, 112],
   [276, 112],
+  [358, 110],
 ];
-// Where each node sits along PIPE (0 to 1), measured with getPointAtLength
-const NODE_AT = [0, 0.362, 0.674, 0.999];
 const TRAVEL_MS = 3600;
 const START_MS = 1100; // after the hero text has faded in
 
@@ -41,6 +40,22 @@ export function SectorPipeline({ labels, doneLabel, ariaLabel }: SectorPipelineP
       setLit(NODES.length + 1);
       return;
     }
+    // Where each node sits along PIPE (0 to 1), so ticks land as the marker passes
+    const probe = el.querySelector<SVGPathElement>('[data-pipe]');
+    const total = probe?.getTotalLength() ?? 1;
+    const nodeAt = NODES.map(([nx, ny]) => {
+      let best = 0;
+      let bestDist = Infinity;
+      for (let l = 0; l <= total; l += 1) {
+        const p = probe ? probe.getPointAtLength(l) : { x: 0, y: 0 };
+        const d = (p.x - nx) ** 2 + (p.y - ny) ** 2;
+        if (d < bestDist) {
+          bestDist = d;
+          best = l;
+        }
+      }
+      return best / total;
+    });
     const mounted = performance.now();
     const timers: number[] = [];
     const observer = new IntersectionObserver(
@@ -49,7 +64,7 @@ export function SectorPipeline({ labels, doneLabel, ariaLabel }: SectorPipelineP
         observer.disconnect();
         const wait = Math.max(0, START_MS - (performance.now() - mounted));
         timers.push(window.setTimeout(() => setPlaying(true), wait));
-        NODE_AT.forEach((at, i) => {
+        nodeAt.forEach((at, i) => {
           timers.push(window.setTimeout(() => setLit(i + 1), wait + at * TRAVEL_MS));
         });
         timers.push(window.setTimeout(() => setLit(NODES.length + 1), wait + TRAVEL_MS + 300));
@@ -73,13 +88,13 @@ export function SectorPipeline({ labels, doneLabel, ariaLabel }: SectorPipelineP
   return (
     <svg
       ref={ref}
-      viewBox="0 76 320 162"
+      viewBox="0 76 400 162"
       role="img"
       aria-label={ariaLabel}
       className="sector-pipeline w-full h-auto overflow-visible"
       {...(playing ? { 'data-playing': '' } : {})}
     >
-      <path d="M8 182 H312" style={{ ...ink, strokeWidth: 1.2 }} />
+      <path d="M8 182 H392" style={{ ...ink, strokeWidth: 1.2 }} />
 
       <g data-obj {...on(0)}>
         <path d="M14 180 L44 172 L74 180 V142 L44 134 L14 142 Z" style={{ ...line, ...ink }} />
@@ -117,6 +132,14 @@ export function SectorPipeline({ labels, doneLabel, ariaLabel }: SectorPipelineP
         {label(276, labels.tourism)}
       </g>
 
+      <g data-obj {...on(4)}>
+        <path d="M358 145 a13 13 0 1 0 .1 0 M358 153 a5 5 0 1 0 .1 0" style={{ ...line, ...ink }} />
+        <path d="M371.0 158.0 L376.0 158.0 M367.2 167.2 L370.7 170.7 M358.0 171.0 L358.0 176.0 M348.8 167.2 L345.3 170.7 M345.0 158.0 L340.0 158.0 M348.8 148.8 L345.3 145.3 M358.0 145.0 L358.0 140.0 M367.2 148.8 L370.7 145.3" style={{ ...line, ...ink, strokeWidth: 3, strokeLinecap: 'butt' }} />
+        <path d="M384 165 a7 7 0 1 0 .1 0" style={{ ...line, ...ink, strokeWidth: 1.2 }} />
+        <path d="M390.1 175.5 L392.7 177.0 M384.0 179.0 L384.0 182.0 M377.9 175.5 L375.3 177.0 M377.9 168.5 L375.3 167.0 M384.0 165.0 L384.0 162.0 M390.1 168.5 L392.7 167.0" style={{ ...line, ...ink, strokeWidth: 2.4, strokeLinecap: 'butt' }} />
+        {label(362, labels.manufacturing)}
+      </g>
+
       <path data-pipe d={PIPE} style={{ ...accent, fill: 'none', strokeWidth: 1.4, strokeDasharray: '3 4' }} />
 
       {NODES.map(([x, y], i) => (
@@ -134,7 +157,7 @@ export function SectorPipeline({ labels, doneLabel, ariaLabel }: SectorPipelineP
       <text
         data-done
         {...on(NODES.length)}
-        x={160}
+        x={200}
         y={232}
         fontSize={11}
         fontWeight={600}
