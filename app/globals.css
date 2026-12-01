@@ -129,22 +129,17 @@
   100% { opacity: 0; offset-distance: 100%; }
 }
 
-/* Homepage deal carousel (components/marketing/DealMarquee.tsx) */
+/* Homepage deal carousel (components/marketing/DealMarquee.tsx).
+   A native horizontal scroller that script advances; people can swipe it. */
 .deal-marquee {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
-.deal-marquee-track {
-  animation: deal-marquee calc(var(--marquee-items, 5) * 9s) linear infinite;
-}
-.deal-marquee:hover .deal-marquee-track,
-.deal-marquee:focus-within .deal-marquee-track {
-  animation-play-state: paused;
-}
-@keyframes deal-marquee {
-  to { transform: translateX(-50%); }
-}
+.deal-marquee::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .deal-marquee { overflow-x: auto; mask-image: none; }
-  .deal-marquee-track { animation: none; }
-  .deal-marquee-track > li[aria-hidden] { display: none; }
+  .deal-marquee { mask-image: none; }
+  .deal-marquee-track > li[data-copy] { display: none; }
 }
+
