@@ -457,9 +457,7 @@
       "item3Label": "Diligence drags on",
       "item3Desc": "Scattered documents, no one to explain them.",
       "item4Label": "No financing path",
-      "item4Desc": "Nothing built for first time buyers in Portugal.",
-      "item5Label": "Spreadsheet blind spots",
-      "item5Desc": "The risks that kill deals don't show up in the numbers."
+      "item4Desc": "Nothing built for first time buyers in Portugal."
     },
     "howItWorks": {
       "heading": "How it works",
@@ -1227,10 +1225,8 @@
       "item2Desc": "Most inbound opportunities are unqualified or not seriously for sale.",
       "item3Label": "One-off searches",
       "item3Desc": "Most advisors run a single mandate, not a repeatable pipeline.",
-      "item4Label": "Generic diligence",
-      "item4Desc": "Few advisors understand accounting, insurance or lending economics well enough to screen properly.",
-      "item5Label": "Confidentiality risk",
-      "item5Desc": "Competitors and the market finding out before a deal is ready to announce."
+      "item4Label": "Confidentiality risk",
+      "item4Desc": "Competitors and the market finding out before a deal is ready to announce."
     },
     "howItWorks": {
       "heading": "How it works",

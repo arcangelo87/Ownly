@@ -388,9 +388,7 @@
       "item3Label": "A diligência arrasta-se",
       "item3Desc": "Documentos dispersos, ninguém para os explicar.",
       "item4Label": "Sem via de financiamento",
-      "item4Desc": "Nada pensado para compradores de primeira vez em Portugal.",
-      "item5Label": "Pontos cegos da folha de cálculo",
-      "item5Desc": "Os riscos que matam negócios não aparecem nos números."
+      "item4Desc": "Nada pensado para compradores de primeira vez em Portugal."
     },
     "howItWorks": {
       "heading": "Como funciona",
@@ -948,10 +946,8 @@
       "item2Desc": "A maioria das oportunidades que chegam não está qualificada ou não está verdadeiramente à venda.",
       "item3Label": "Pesquisas pontuais",
       "item3Desc": "A maioria dos assessores trabalha um mandato de cada vez, não um pipeline repetível.",
-      "item4Label": "Due diligence genérica",
-      "item4Desc": "Poucos assessores conhecem bem a economia da contabilidade, dos seguros ou do crédito para fazer uma análise rigorosa.",
-      "item5Label": "Risco de confidencialidade",
-      "item5Desc": "A concorrência e o mercado saberem do negócio antes de estar pronto para ser anunciado."
+      "item4Label": "Risco de confidencialidade",
+      "item4Desc": "A concorrência e o mercado saberem do negócio antes de estar pronto para ser anunciado."
     },
     "howItWorks": {
       "heading": "Como funciona",
