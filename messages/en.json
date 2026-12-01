@@ -457,9 +457,7 @@
       "item3Label": "Diligence drags on",
       "item3Desc": "Scattered documents, no one to explain them.",
       "item4Label": "No financing path",
-      "item4Desc": "Nothing built for first time buyers in Portugal.",
-      "item5Label": "Spreadsheet blind spots",
-      "item5Desc": "The risks that kill deals don't show up in the numbers."
+      "item4Desc": "Nothing built for first time buyers in Portugal."
     },
     "howItWorks": {
       "heading": "How it works",
@@ -1000,10 +998,8 @@
       "item2Desc": "Generic multiples do not capture what your business is actually worth.",
       "item3Label": "Wrong buyers",
       "item3Desc": "Most inbound interest is unqualified and wastes your time.",
-      "item4Label": "Generic advisors",
-      "item4Desc": "Few advisors understand accounting, insurance or lending economics well enough to represent you properly.",
-      "item5Label": "No time to spare",
-      "item5Desc": "You are still running the business while trying to sell it."
+      "item4Label": "No time to spare",
+      "item4Desc": "You are still running the business while trying to sell it."
     },
     "howItWorks": {
       "heading": "How it works",
@@ -1210,14 +1206,24 @@
       "h1Emphasis": "We build your pipeline.",
       "sub": "The best businesses rarely come to market. We find them, screen them and bring them to you as a recurring pipeline, not a one-off search.",
       "cta": "Talk to us about your mandate",
-      "note": "Takes 2 minutes. We reply within 48 hours."
+      "note": "Takes 2 minutes. We reply within 48 hours.",
+      "illustration": {
+        "accounting": "Accounting",
+        "insurance": "Insurance",
+        "lending": "Lending",
+        "tourism": "Tourism",
+        "done": "6 sectors screened, ready for your mandate",
+        "aria": "Accounting, insurance, lending, tourism, manufacturing and land and farming businesses, each screened as they move through a pipeline",
+        "manufacturing": "Manufacturing",
+        "farming": "Land & Farming"
+      }
     },
     "whyUs": {
       "heading": "Why work with Manto?",
       "item1Label": "Recurring pipeline",
       "item1Desc": "Not a one-off search. Ongoing, off-market deal flow matched to your mandate.",
       "item2Label": "Specialist, not generic",
-      "item2Desc": "We learn a sector's economics before we screen a single deal. We started with accounting, insurance and lending. Tell us where you're looking.",
+      "item2Desc": "We learn a sector's economics before we screen a single deal.",
       "item3Label": "Screened before you see it",
       "item3Desc": "Every deal is checked against your mandate before it reaches you."
     },
@@ -1228,11 +1234,7 @@
       "item2Label": "Noisy inbound",
       "item2Desc": "Most inbound opportunities are unqualified or not seriously for sale.",
       "item3Label": "One-off searches",
-      "item3Desc": "Most advisors run a single mandate, not a repeatable pipeline.",
-      "item4Label": "Generic diligence",
-      "item4Desc": "Few advisors understand accounting, insurance or lending economics well enough to screen properly.",
-      "item5Label": "Confidentiality risk",
-      "item5Desc": "Competitors and the market finding out before a deal is ready to announce."
+      "item3Desc": "Most advisors run a single mandate, not a repeatable pipeline."
     },
     "howItWorks": {
       "heading": "How it works",
@@ -1246,7 +1248,7 @@
     },
     "faq": {
       "heading": "FAQs",
-      "q1": "What does Manto do for institutional buyers?",
+      "q1": "What does Manto do for strategic buyers?",
       "a1": "You define your acquisition mandate: sectors, size, pace and geography. We build you a recurring pipeline of off-market opportunities in accounting, tourism, lending and insurance, each one screened and diligence-ready before it reaches you.",
       "q2": "Who is this for?",
       "a2": "Private equity firms, family offices and established companies growing by acquisition in Portugal, Italy and Spain. Our deepest coverage today is accounting, tourism, lending and insurance, but if your mandate is elsewhere, talk to us.",
@@ -1263,6 +1265,19 @@
       "headingAfter": ".",
       "button": "Talk to us about your mandate",
       "note": "We'll follow up personally within days."
+    },
+    "deals": {
+      "revenue": "Revenue",
+      "ebitda": "EBITDA margin",
+      "dealSize": "Asking price",
+      "view": "View deal →",
+      "carouselLabel": "Deals currently listed on Manto",
+      "sectors": {
+        "accounting": "Accounting",
+        "insurance": "Insurance",
+        "lending": "Lending",
+        "tourism": "Tourism"
+      }
     }
   },
   "institutionalSearch": {

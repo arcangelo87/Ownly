@@ -1,0 +1,22 @@
+   ▲ Next.js 15.5.15
+   - Local:        http://localhost:3100
+   - Network:      http://192.0.2.2:3100
+   - Experiments (use with caution):
+     · serverActions
+
+ ✓ Starting...
+ ✓ Ready in 1729ms
+ ✓ Compiled /middleware in 338ms (199 modules)
+ ○ Compiling /[locale]/institutional-buy-side ...
+ ✓ Compiled /[locale]/institutional-buy-side in 3.5s (1169 modules)
+ GET /en/institutional-buy-side 200 in 5004ms
+ GET /pt 200 in 229ms
+ GET /en/institutional-buy-side 200 in 276ms
+ GET /pt 200 in 258ms
+ ✓ Compiled in 558ms (1169 modules)
+ GET /en/institutional-buy-side 200 in 488ms
+ GET /en/institutional-buy-side 200 in 264ms
+ ✓ Compiled in 346ms (1169 modules)
+ GET /en/institutional-buy-side 200 in 365ms
+ GET /en/institutional-buy-side 200 in 283ms
+ GET /en/institutional-buy-side 200 in 232ms

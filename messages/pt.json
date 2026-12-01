@@ -388,9 +388,7 @@
       "item3Label": "A diligência arrasta-se",
       "item3Desc": "Documentos dispersos, ninguém para os explicar.",
       "item4Label": "Sem via de financiamento",
-      "item4Desc": "Nada pensado para compradores de primeira vez em Portugal.",
-      "item5Label": "Pontos cegos da folha de cálculo",
-      "item5Desc": "Os riscos que matam negócios não aparecem nos números."
+      "item4Desc": "Nada pensado para compradores de primeira vez em Portugal."
     },
     "howItWorks": {
       "heading": "Como funciona",
@@ -735,10 +733,8 @@
       "item2Desc": "Múltiplos genéricos não captam o verdadeiro valor do seu negócio.",
       "item3Label": "Compradores errados",
       "item3Desc": "A maioria do interesse recebido não é qualificado e desperdiça o seu tempo.",
-      "item4Label": "Consultores generalistas",
-      "item4Desc": "Poucos consultores conhecem a economia da contabilidade, dos seguros ou do crédito o suficiente para o representar corretamente.",
-      "item5Label": "Sem tempo a perder",
-      "item5Desc": "Continua a gerir o negócio enquanto tenta vendê-lo."
+      "item4Label": "Sem tempo a perder",
+      "item4Desc": "Continua a gerir o negócio enquanto tenta vendê-lo."
     },
     "howItWorks": {
       "heading": "Como funciona",
@@ -931,14 +927,24 @@
       "h1Emphasis": "Nós construímos o seu pipeline.",
       "sub": "As melhores empresas raramente chegam ao mercado. Nós encontramo-las, analisamo-las e apresentamo-las como um pipeline recorrente, não como uma pesquisa pontual.",
       "cta": "Fale connosco sobre o seu mandato",
-      "note": "Demora 2 minutos. Respondemos em 48 horas."
+      "note": "Demora 2 minutos. Respondemos em 48 horas.",
+      "illustration": {
+        "accounting": "Contabilidade",
+        "insurance": "Seguros",
+        "lending": "Crédito",
+        "tourism": "Turismo",
+        "done": "6 setores analisados, prontos para o seu mandato",
+        "aria": "Empresas de contabilidade, seguros, crédito, turismo, indústria e agricultura, cada uma analisada ao passar pelo pipeline",
+        "manufacturing": "Indústria",
+        "farming": "Terra e agricultura"
+      }
     },
     "whyUs": {
       "heading": "Porquê trabalhar com o Manto?",
       "item1Label": "Pipeline recorrente",
       "item1Desc": "Não é uma pesquisa pontual. Um fluxo contínuo de negócios fora de mercado, alinhado com o seu mandato.",
       "item2Label": "Especialistas, não generalistas",
-      "item2Desc": "Conhecemos a economia de cada setor antes de analisar um único negócio. Começámos pela contabilidade, seguros e crédito. Diga-nos onde está a procurar.",
+      "item2Desc": "Conhecemos a economia de cada setor antes de analisar um único negócio.",
       "item3Label": "Analisado antes de chegar a si",
       "item3Desc": "Cada negócio é verificado face ao seu mandato antes de lhe ser apresentado."
     },
@@ -949,11 +955,7 @@
       "item2Label": "Oportunidades sem qualidade",
       "item2Desc": "A maioria das oportunidades que chegam não está qualificada ou não está verdadeiramente à venda.",
       "item3Label": "Pesquisas pontuais",
-      "item3Desc": "A maioria dos assessores trabalha um mandato de cada vez, não um pipeline repetível.",
-      "item4Label": "Due diligence genérica",
-      "item4Desc": "Poucos assessores conhecem bem a economia da contabilidade, dos seguros ou do crédito para fazer uma análise rigorosa.",
-      "item5Label": "Risco de confidencialidade",
-      "item5Desc": "A concorrência e o mercado saberem do negócio antes de estar pronto para ser anunciado."
+      "item3Desc": "A maioria dos assessores trabalha um mandato de cada vez, não um pipeline repetível."
     },
     "howItWorks": {
       "heading": "Como funciona",
@@ -967,7 +969,7 @@
     },
     "faq": {
       "heading": "Perguntas frequentes",
-      "q1": "O que faz o Manto por investidores institucionais?",
+      "q1": "O que faz o Manto por compradores estratégicos?",
       "a1": "Define o seu mandato de aquisição: setores, dimensão, ritmo e geografia. Nós construímos um pipeline recorrente de oportunidades fora de mercado em contabilidade, turismo, crédito e seguros, cada uma analisada e pronta para due diligence antes de chegar a si.",
       "q2": "A quem se destina?",
       "a2": "A fundos de private equity, family offices e empresas estabelecidas que crescem por aquisição em Portugal, Itália e Espanha. Hoje a nossa cobertura mais profunda é em contabilidade, turismo, crédito e seguros, mas se o seu mandato for noutro setor, fale connosco.",
@@ -984,6 +986,19 @@
       "headingAfter": ".",
       "button": "Fale connosco sobre o seu mandato",
       "note": "Entraremos em contacto pessoalmente dentro de poucos dias."
+    },
+    "deals": {
+      "revenue": "Receitas",
+      "ebitda": "Margem EBITDA",
+      "dealSize": "Preço pedido",
+      "view": "Ver negócio →",
+      "carouselLabel": "Negócios atualmente no Manto",
+      "sectors": {
+        "accounting": "Contabilidade",
+        "insurance": "Seguros",
+        "lending": "Crédito",
+        "tourism": "Turismo"
+      }
     }
   },
   "institutionalSearch": {
