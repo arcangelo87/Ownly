@@ -80,5 +80,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)'],
+  // /r/ is the outreach click redirect (app/r): no locale routing, no auth refresh.
+  matcher: ['/((?!api|_next|_vercel|r/|.*\\..*).*)'],
 };

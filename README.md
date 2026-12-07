@@ -36,3 +36,20 @@ Markdown body.
 ```
 
 A post in the other language with the same slug is treated as its counterpart (hreflang and switcher). Without one, the switcher links to the other language's home page.
+
+## Outreach click tracking
+
+Links in outreach emails go through `/r/<campaign>/<firm_id>?to=page|book`, which logs the click to the `outreach_clicks` table and redirects (302). `firm_id` is the first 10 hex characters of `sha256(lowercased, trimmed email)`. Destinations and campaign landing pages live in `lib/tracking/destinations.ts`. Set `CLICK_IP_SALT` in Vercel (any long random string).
+
+Report per firm, sorted by most recent human click:
+
+```bash
+SUPABASE_URL=https://<project>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<key> \
+  python3 tools/click_report.py contacts.csv --campaign acc-lt500k-first
+```
+
+`contacts.csv` is a CSV export of the Contacts sheet with `Company` and `Published email` columns. "Filtered" counts clicks flagged as scanners by user agent, or as part of a burst (several clicks on the same firm's links within 10 seconds).
+
+```bash
+npm test        # unit tests (vitest)
+```

@@ -1,0 +1,27 @@
+// Fixed destinations for tracked links (/r/<campaign>/<firmId>?to=...).
+// Never build a redirect from anything in the request: only these values.
+
+export type ClickTarget = 'page' | 'book';
+
+export const BOOKING_URL = 'https://calendar.app.google/W2M3UXRgGjbAGSuF9';
+
+export const DEFAULT_LANDING_PATH = '/pt/sell-side';
+
+// Landing path for `to=page`, per campaign. Unknown campaigns use DEFAULT_LANDING_PATH.
+// Switch the accounting campaigns to /pt/contabilidade once that page exists.
+export const CAMPAIGN_LANDING_PATHS: Readonly<Record<string, string>> = {
+  'acc-lt500k-first': '/pt/sell-side',
+  'acc-lt500k-fu': '/pt/sell-side',
+  'web-sell-side': '/pt/sell-side',
+};
+
+export function resolveTarget(to: string | null | undefined): ClickTarget {
+  return to === 'book' ? 'book' : 'page';
+}
+
+export function resolveDestination(campaign: string, target: ClickTarget): string {
+  if (target === 'book') return BOOKING_URL;
+  return Object.hasOwn(CAMPAIGN_LANDING_PATHS, campaign)
+    ? CAMPAIGN_LANDING_PATHS[campaign]
+    : DEFAULT_LANDING_PATH;
+}
