@@ -63,6 +63,17 @@ Full requirements for each epic are in bottega-product-doc.md.
 
 ---
 
+## Outreach click tracking
+
+- `/r/<campaign>/<firmId>?to=page|book` (`app/r/[campaign]/[firmId]/route.ts`) is used in sent cold emails and on the website. Never rename or remove it: links already in inboxes depend on it. It always 302s, even if logging fails.
+- Destinations come only from `lib/tracking/destinations.ts` (campaign landing map and booking URL). Never redirect to a URL taken from the request. Change a campaign's landing page there.
+- `middleware.ts` excludes `/r/` from its matcher; keep it that way.
+- Each GET is logged to `outreach_clicks` (RLS, no policies, service role insert only, IPs stored only as `sha256(ip|CLICK_IP_SALT|UTC date)`). HEAD is not logged. Bots are flagged, not dropped (`lib/tracking/bot-detect.ts`).
+- `outreach_click_summary` view: per campaign and firm, human clicks exclude user-agent bots and bursts (another click for the same firm within 10 seconds). It is service-role only.
+- Report: `tools/click_report.py` (see README).
+
+---
+
 ## Writing & Copy
 
 - Never use em dashes (—), en dashes (–), or hyphens as punctuation in UI copy or marketing text
