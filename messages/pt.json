@@ -708,6 +708,7 @@
     "trust3Body": "Nada é publicado sem a sua aprovação. Você controla quem vê o quê."
   },
   "sellSide": {
+    "bookCall": "Marcar uma chamada",
     "hero": {
       "eyebrow": "Confidencial, especialista no setor",
       "h1Lead": "A pensar em vender o seu negócio?",
@@ -760,7 +761,7 @@
     "cta": {
       "headingLead": "Junte-se aos primeiros vendedores com quem estamos a trabalhar em",
       "headingEmphasis": "Portugal.",
-      "button": "Iniciar uma conversa confidencial",
+      "button": "Prefere escrever? Preencha o formulário",
       "note": "Entraremos em contacto pessoalmente dentro de dias."
     }
   },
