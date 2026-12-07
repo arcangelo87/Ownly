@@ -1,5 +1,4 @@
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
 import { Lock, Target, Handshake, EyeOff, Calculator, Users, Clock, ClipboardList, Search, LifeBuoy } from 'lucide-react';
 import { IconCircle } from '@/components/marketing/IconCircle';
 import { Reveal } from '@/components/marketing/Reveal';
@@ -8,11 +7,15 @@ import { FaqAccordion } from '@/components/marketing/FaqAccordion';
 import { ExpandableSellerForm } from '@/components/marketing/ExpandableSellerForm';
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo/metadata';
+import { WEB_SELL_SIDE_BOOK_HREF } from '@/lib/tracking/destinations';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   return pageMetadata('/sell-side', locale);
 }
+
+const BOOK_BUTTON_CLASS =
+  'inline-flex items-center px-9 py-4.5 bg-[var(--color-text)] text-white text-[17px] font-bold rounded-full hover:opacity-90 transition-opacity';
 
 export default async function SellSidePage() {
   const t = await getTranslations('sellSide');
@@ -58,13 +61,13 @@ export default async function SellSidePage() {
           <p style={revealDelay(2)} className="text-[16px] md:text-[17px] text-[var(--color-muted)] leading-[1.65] mb-8 max-w-[480px] mx-auto">
             {t('hero.sub')}
           </p>
-          <Link
-            href="#enquiry"
+          <a
+            href={WEB_SELL_SIDE_BOOK_HREF}
             style={revealDelay(3)}
-            className="inline-flex items-center px-9 py-4.5 bg-[var(--color-text)] text-white text-[17px] font-bold rounded-full hover:opacity-90 transition-opacity"
+            className={BOOK_BUTTON_CLASS}
           >
-            {t('hero.cta')}
-          </Link>
+            {t('bookCall')}
+          </a>
           <p style={revealDelay(4)} className="mt-4 text-[13px] text-[var(--color-muted)]">{t('hero.note')}</p>
         </div>
       </section>
@@ -154,7 +157,12 @@ export default async function SellSidePage() {
             <span className="italic text-[var(--color-terracotta)]">{t('cta.headingEmphasis')}</span>
           </h2>
         </div>
-        <ExpandableSellerForm ctaLabel={t('cta.button')} note={t('cta.note')} />
+        <a href={WEB_SELL_SIDE_BOOK_HREF} className={BOOK_BUTTON_CLASS}>
+          {t('bookCall')}
+        </a>
+        <div className="mt-6">
+          <ExpandableSellerForm ctaLabel={t('cta.button')} note={t('cta.note')} variant="link" />
+        </div>
       </section>
     </>
   );

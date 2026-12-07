@@ -6,9 +6,11 @@ import { SellerSearchFormEmbed } from '@/components/seller/SellerSearchFormEmbed
 interface ExpandableSellerFormProps {
   ctaLabel: string;
   note?: string;
+  // 'link' shows the opener as a quiet text link, for when a primary button sits above it.
+  variant?: 'button' | 'link';
 }
 
-export function ExpandableSellerForm({ ctaLabel, note }: ExpandableSellerFormProps) {
+export function ExpandableSellerForm({ ctaLabel, note, variant = 'button' }: ExpandableSellerFormProps) {
   const [open, setOpen] = useState(false);
 
   if (!open) {
@@ -17,7 +19,11 @@ export function ExpandableSellerForm({ ctaLabel, note }: ExpandableSellerFormPro
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex items-center px-9 py-4.5 bg-[var(--color-text)] text-white text-[17px] font-bold rounded-full hover:opacity-90 transition-opacity"
+          className={
+            variant === 'link'
+              ? 'text-[15px] font-semibold text-[var(--color-text)] underline underline-offset-4 decoration-[var(--color-border)] hover:decoration-[var(--color-text)] transition-colors'
+              : 'inline-flex items-center px-9 py-4.5 bg-[var(--color-text)] text-white text-[17px] font-bold rounded-full hover:opacity-90 transition-opacity'
+          }
         >
           {ctaLabel}
         </button>

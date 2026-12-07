@@ -25,3 +25,7 @@ export function resolveDestination(campaign: string, target: ClickTarget): strin
     ? CAMPAIGN_LANDING_PATHS[campaign]
     : DEFAULT_LANDING_PATH;
 }
+
+// Website booking button (/sell-side hero, closing section and header).
+// Use a plain <a>, never next/link: Link prefetches, which would log fake clicks.
+export const WEB_SELL_SIDE_BOOK_HREF = '/r/web-sell-side/anon?to=book';

@@ -973,6 +973,7 @@
     }
   },
   "sellSide": {
+    "bookCall": "Book a call",
     "hero": {
       "eyebrow": "Confidential, sector specialist",
       "h1Lead": "Thinking about selling your business?",
