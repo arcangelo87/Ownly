@@ -46,7 +46,7 @@ describe('GET /r/[campaign]/[firmId]', () => {
   it('redirects to=page to the campaign landing page with no-store', async () => {
     const res = await call('GET', '/r/acc-lt500k-first/0123456789?to=page');
     expect(res.status).toBe(302);
-    expect(res.headers.get('location')).toBe('/pt/sell-side');
+    expect(res.headers.get('location')).toBe('/pt/contabilidade');
     expect(res.headers.get('cache-control')).toBe('no-store');
   });
 
@@ -59,7 +59,7 @@ describe('GET /r/[campaign]/[firmId]', () => {
     'falls back to page and never redirects off the allowlist (%s)',
     async (query) => {
       const res = await call('GET', `/r/acc-lt500k-first/0123456789${query}`);
-      expect(res.headers.get('location')).toBe('/pt/sell-side');
+      expect(res.headers.get('location')).toBe('/pt/contabilidade');
     },
   );
 

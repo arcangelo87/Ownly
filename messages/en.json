@@ -1194,6 +1194,15 @@
     "success": {
       "heading": "We will be in touch.",
       "body": "Your details have been saved. We will reach out to set up a confidential call."
+    },
+    "short": {
+      "contactTitle": "Your contact details",
+      "contactSubtitle": "This is all we need to reply. The next questions are optional.",
+      "optionalSubtitle": "Optional. It helps us prepare the first conversation.",
+      "optionalTag": "(optional)",
+      "nameRequired": "Please enter your name.",
+      "continue": "Continue →",
+      "saving": "Saving…"
     }
   },
   "institutionalBuySide": {
@@ -1558,6 +1567,10 @@
     "blog": {
       "title": "Insights for buyers acquiring in Portugal",
       "description": "Practical guides on finding, screening and buying businesses in Portugal."
+    },
+    "contabilidade": {
+      "title": "Accounting firm succession",
+      "description": "Plan your firm's succession discreetly. Personal support from first contact to completion."
     }
   },
   "blog": {
@@ -1565,5 +1578,67 @@
     "sub": "Practical guides for buyers acquiring in Portugal.",
     "by": "By",
     "back": "All articles"
+  },
+  "contabilidade": {
+    "bookCall": "Book a call",
+    "hero": {
+      "eyebrow": "Accounting firm succession",
+      "h1Lead": "Thinking about your firm's succession?",
+      "h1Emphasis": "We can help.",
+      "sub": "Your clients and your team in good hands, after you. We prepare the transition discreetly, find the right successor and stay with you through to completion.",
+      "note": "Confidential from the first call. No obligation to proceed."
+    },
+    "trust": {
+      "name": "Arcangelo Passaro",
+      "line": "Founder of Manto. You deal directly with me, from first contact to completion.",
+      "investorLine": "{name}, an active investor, is looking to acquire accounting firms in Portugal."
+    },
+    "whyUs": {
+      "heading": "Why plan your transition with Manto?",
+      "item1Label": "Confidential",
+      "item1Desc": "Nothing reaches clients, your team or competitors without your permission.",
+      "item2Label": "We know accounting",
+      "item2Desc": "A firm's value lies in its recurring fees and client trust, not in generic multiples.",
+      "item3Label": "You deal with me directly",
+      "item3Desc": "Not a junior or a call centre. The person you speak to first runs the whole process."
+    },
+    "problem": {
+      "heading": "What usually holds succession back",
+      "item1Label": "No natural successor",
+      "item1Desc": "Your children took another path and your team cannot afford to take over.",
+      "item2Label": "Clients tied to you",
+      "item2Desc": "Many clients trust you personally. The transition has to keep them.",
+      "item3Label": "Confidentiality risk",
+      "item3Desc": "In a small market, clients and staff must not find out too early.",
+      "item4Label": "No time to deal with it",
+      "item4Desc": "Between IRS season and the IES, succession always gets pushed back."
+    },
+    "howItWorks": {
+      "heading": "How it works",
+      "badge": "Concierge mode",
+      "step1Label": "Share your situation",
+      "step1Desc": "Your firm, your goals, your timeline. No obligation to proceed.",
+      "step2Label": "We find the right successor",
+      "step2Desc": "A short list of qualified parties, never a public listing.",
+      "step3Label": "We support the transition",
+      "step3Desc": "Negotiation, handover of clients and technical responsibility, through to completion."
+    },
+    "faq": {
+      "heading": "FAQs",
+      "q1": "What exactly does Manto do?",
+      "a1": "We get to know your firm and what you want from the transition. We put the numbers in order, present the firm discreetly to qualified parties, and support you through negotiation, structuring and the handover of clients.",
+      "q2": "Who is this for?",
+      "a2": "Owners of accounting firms in Portugal who are thinking about succession, now or in the coming years.",
+      "q3": "Will my clients and team find out?",
+      "a3": "Only when you decide. Nothing is shared without your permission, and anyone who receives information signs a confidentiality agreement.",
+      "q4": "What does it cost?",
+      "a4": "Our fee depends on the outcome: we are only paid if the sale goes through. A first conversation costs nothing."
+    },
+    "cta": {
+      "headingLead": "A first conversation, confidential and",
+      "headingEmphasis": "without obligation.",
+      "formLink": "Prefer to write? Fill in the form",
+      "note": "We'll follow up personally within days."
+    }
   }
 }

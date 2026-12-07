@@ -883,6 +883,15 @@
     "success": {
       "heading": "Entraremos em contacto.",
       "body": "Os seus dados foram guardados. Entraremos em contacto para marcar uma chamada confidencial."
+    },
+    "short": {
+      "contactTitle": "Os seus contactos",
+      "contactSubtitle": "Só precisamos disto para lhe responder. As perguntas seguintes são opcionais.",
+      "optionalSubtitle": "Opcional. Ajuda-nos a preparar a primeira conversa.",
+      "optionalTag": "(opcional)",
+      "nameRequired": "Introduza o seu nome.",
+      "continue": "Continuar →",
+      "saving": "A guardar…"
     }
   },
   "meta": {
@@ -909,6 +918,10 @@
     "blog": {
       "title": "Artigos para quem pensa vender o seu negócio",
       "description": "Guias práticos sobre como avaliar, preparar e vender o seu negócio em Portugal."
+    },
+    "contabilidade": {
+      "title": "Sucessão de gabinetes de contabilidade",
+      "description": "Planeie a sucessão do seu gabinete com discrição. Acompanhamento direto, do primeiro contacto ao fecho."
     }
   },
   "blog": {
@@ -1138,6 +1151,68 @@
     "success": {
       "heading": "Entraremos em contacto.",
       "body": "O seu mandato foi guardado. Contactamo-lo quando encontrarmos uma oportunidade adequada."
+    }
+  },
+  "contabilidade": {
+    "bookCall": "Marcar uma chamada",
+    "hero": {
+      "eyebrow": "Sucessão de gabinetes de contabilidade",
+      "h1Lead": "Pensa na sucessão do seu gabinete?",
+      "h1Emphasis": "Podemos ajudar.",
+      "sub": "Os seus clientes e a sua equipa em boas mãos, depois de si. Preparamos a transição com discrição, encontramos o sucessor certo e acompanhamo-lo até ao fecho.",
+      "note": "Confidencial desde a primeira chamada. Sem compromisso de avançar."
+    },
+    "trust": {
+      "name": "Arcangelo Passaro",
+      "line": "Fundador do Manto. Fala diretamente comigo, do primeiro contacto ao fecho.",
+      "investorLine": "{name}, um investidor ativo, procura adquirir gabinetes de contabilidade em Portugal."
+    },
+    "whyUs": {
+      "heading": "Porquê fazer a transição com o Manto?",
+      "item1Label": "Confidencial",
+      "item1Desc": "Nada chega a clientes, à sua equipa ou a concorrentes sem a sua autorização.",
+      "item2Label": "Conhecemos a contabilidade",
+      "item2Desc": "O valor de um gabinete está nas avenças recorrentes e na confiança dos clientes, não em múltiplos genéricos.",
+      "item3Label": "Trata diretamente comigo",
+      "item3Desc": "Não é um júnior nem um call center. Quem fala consigo primeiro conduz todo o processo."
+    },
+    "problem": {
+      "heading": "O que costuma travar a sucessão",
+      "item1Label": "Sem sucessor natural",
+      "item1Desc": "Os filhos seguiram outro caminho e a equipa não tem meios para assumir o gabinete.",
+      "item2Label": "Clientes ligados a si",
+      "item2Desc": "Muitos clientes confiam em si pessoalmente. A transição tem de os manter.",
+      "item3Label": "Risco de confidencialidade",
+      "item3Desc": "Num mercado pequeno, clientes e colaboradores não podem saber antes do tempo.",
+      "item4Label": "Sem tempo para tratar disto",
+      "item4Desc": "Entre a época do IRS e a IES, a sucessão fica sempre para depois."
+    },
+    "howItWorks": {
+      "heading": "Como funciona",
+      "badge": "Modo concierge",
+      "step1Label": "Partilhe a sua situação",
+      "step1Desc": "O seu gabinete, os seus objetivos, o seu prazo. Sem compromisso de avançar.",
+      "step2Label": "Encontramos o sucessor certo",
+      "step2Desc": "Uma lista curta de interessados qualificados, nunca um anúncio público.",
+      "step3Label": "Acompanhamos a transição",
+      "step3Desc": "Negociação, passagem dos clientes e da responsabilidade técnica, até ao fecho."
+    },
+    "faq": {
+      "heading": "Perguntas frequentes",
+      "q1": "O que faz o Manto exatamente?",
+      "a1": "Conhecemos o seu gabinete e o que pretende da transição. Organizamos os números, apresentamos o gabinete com discrição a interessados qualificados, e apoiamo-lo na negociação, na estruturação e na passagem dos clientes.",
+      "q2": "Para quem é isto?",
+      "a2": "Proprietários de gabinetes de contabilidade em Portugal que pensam na sucessão, agora ou nos próximos anos.",
+      "q3": "Os meus clientes e a minha equipa vão saber?",
+      "a3": "Só quando decidir. Nada é partilhado sem a sua autorização, e quem recebe informação assina um acordo de confidencialidade.",
+      "q4": "Quanto custa?",
+      "a4": "A nossa remuneração depende do resultado: só recebemos se a venda se concretizar. Uma primeira conversa não tem qualquer custo."
+    },
+    "cta": {
+      "headingLead": "Uma primeira conversa, confidencial e",
+      "headingEmphasis": "sem compromisso.",
+      "formLink": "Prefere escrever? Preencha o formulário",
+      "note": "Entraremos em contacto pessoalmente dentro de dias."
     }
   }
 }

@@ -19,12 +19,16 @@ export interface Step1Data {
 
 interface SellerStep1Props {
   onComplete: (data: Step1Data) => void;
+  // Short-form mode (campaign pages): every question can be left blank.
+  optional?: boolean;
+  // The sector is already known (e.g. 'accounting'): do not ask it.
+  presetVertical?: string;
 }
 
-export function SellerStep1({ onComplete }: SellerStep1Props) {
+export function SellerStep1({ onComplete, optional = false, presetVertical }: SellerStep1Props) {
   const t = useTranslations('sellerSearch.step1');
 
-  const [vertical, setVertical] = useState('');
+  const [vertical, setVertical] = useState(presetVertical ?? '');
   const [verticalOther, setVerticalOther] = useState('');
   const [revenueRange, setRevenueRange] = useState('');
   const [hadValuation, setHadValuation] = useState('');
@@ -47,6 +51,7 @@ export function SellerStep1({ onComplete }: SellerStep1Props) {
 
   function validate(): boolean {
     const next: { vertical?: string; revenue_range?: string; had_valuation?: string } = {};
+    if (optional) return true;
     if (!vertical) next.vertical = t('errors.verticalRequired');
     if (!revenueRange) next.revenue_range = t('errors.revenueRequired');
     if (!hadValuation) next.had_valuation = t('errors.valuationRequired');
@@ -69,7 +74,7 @@ export function SellerStep1({ onComplete }: SellerStep1Props) {
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
 
       {/* Sector */}
-      <Field label={t('vertical.label')} helper={t('vertical.helper')} error={errors.vertical}>
+      {!presetVertical && <Field label={t('vertical.label')} helper={t('vertical.helper')} error={errors.vertical}>
         <div className="grid grid-cols-2 gap-2">
           {VERTICAL_VALUES.map((key) => (
             <RadioCard
@@ -91,7 +96,7 @@ export function SellerStep1({ onComplete }: SellerStep1Props) {
             className="mt-2"
           />
         )}
-      </Field>
+      </Field>}
 
       {/* Revenue */}
       <Field label={t('revenue.label')} helper={t('revenue.helper')} error={errors.revenue_range}>

@@ -72,6 +72,14 @@ Full requirements for each epic are in bottega-product-doc.md.
 - `outreach_click_summary` view: per campaign and firm, human clicks exclude user-agent bots and bursts (another click for the same firm within 10 seconds). It is service-role only.
 - Report: `tools/click_report.py` (see README).
 
+## Campaign landing pages
+
+- `/[locale]/contabilidade` (`app/[locale]/(campaign)/contabilidade/page.tsx`) is the landing page for the accounting-firm cold emails. It is `experiment: true` in `SITE_PAGES` (noindex, not in the sitemap) and is not linked from the site.
+- The `(campaign)` layout has no site navigation: logo (not a link), language toggle, booking button; the footer keeps only privacy, terms and LinkedIn. Do not add nav links there.
+- Booking buttons link to `/r/web-contabilidade/anon?to=book` (plain `<a>`, new tab, never `next/link`). `acc-lt500k-first` and `acc-lt500k-fu` `?to=page` clicks land here (`lib/tracking/destinations.ts`).
+- Settings, including the investor line flag (`showInvestorLine`, off by default), live in `lib/campaigns/contabilidade.ts`.
+- The enquiry form here is the short form (`shortForm` on `ExpandableSellerForm`): step 1 saves name, email and phone to `seller_searches` at once, then the usual questions are optional and update the same row (`startSellerSearch` and `updateSellerSearch` in `app/actions/seller-search.ts`).
+
 ---
 
 ## Writing & Copy

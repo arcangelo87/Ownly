@@ -32,6 +32,8 @@ export const SITE_PAGES: readonly SitePage[] = [
   { path: '/portugal-deal-access', metaKey: 'dealAccess', locales: ['en'], priority: 0.9, changeFrequency: 'weekly', experiment: true },
   { path: '/buy', metaKey: 'buy', locales: ['en'], priority: 0.5, changeFrequency: 'monthly' },
   { path: '/sell', metaKey: 'sell', locales: ['en'], priority: 0.5, changeFrequency: 'monthly' },
+  // Landing page for the accounting-firm cold emails. Not linked from the site.
+  { path: '/contabilidade', metaKey: 'contabilidade', locales: ['en', 'pt'], priority: 0.5, changeFrequency: 'monthly', experiment: true },
   { path: '/privacy', metaKey: 'privacy', locales: ['en', 'pt'], priority: 0.1, changeFrequency: 'yearly' },
   { path: '/terms', metaKey: 'terms', locales: ['en', 'pt'], priority: 0.1, changeFrequency: 'yearly' },
 ];
