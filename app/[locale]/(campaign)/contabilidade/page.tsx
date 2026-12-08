@@ -52,7 +52,7 @@ export default async function ContabilidadePage() {
     { question: t('faq.q1'), answer: t('faq.a1') },
     { question: t('faq.q2'), answer: t('faq.a2') },
     { question: t('faq.q3'), answer: t('faq.a3') },
-    { question: t('faq.q4'), answer: t('faq.a4') },
+    { id: 'cost', question: t('faq.q4'), answer: t('faq.a4') },
   ];
 
   return (
@@ -180,7 +180,7 @@ export default async function ContabilidadePage() {
             </h2>
             <div className="w-8 h-[3px] bg-[var(--color-terracotta)] mx-auto" />
           </div>
-          <FaqAccordion items={faqs} />
+          <FaqAccordion items={faqs} defaultOpen={['cost']} />
         </div>
       </section>
 

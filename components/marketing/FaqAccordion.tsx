@@ -4,16 +4,22 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 interface FaqItem {
+  // Optional stable id, used by defaultOpen.
+  id?: string;
   question: string;
   answer: string;
 }
 
 interface FaqAccordionProps {
   items: FaqItem[];
+  // Ids of the item to open on load (the first match is used; one item is
+  // open at a time). Omit to keep the default: the first item open.
+  defaultOpen?: string[];
 }
 
-export function FaqAccordion({ items }: FaqAccordionProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+export function FaqAccordion({ items, defaultOpen }: FaqAccordionProps) {
+  const initial = defaultOpen ? items.findIndex((item) => item.id !== undefined && defaultOpen.includes(item.id)) : 0;
+  const [openIndex, setOpenIndex] = useState<number | null>(initial === -1 ? null : initial);
 
   return (
     <div className="border-t border-[var(--color-border)]">
