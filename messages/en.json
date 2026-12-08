@@ -1639,6 +1639,11 @@
       "headingEmphasis": "without obligation.",
       "formLink": "Prefer to write? Fill in the form",
       "note": "We'll follow up personally within days."
+    },
+    "callFacts": {
+      "duration": "30 minutes",
+      "confidential": "Confidential",
+      "noObligation": "No obligation"
     }
   }
 }

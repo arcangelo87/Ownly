@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { Lock, Target, Handshake, EyeOff, Calculator, Users, Clock, ClipboardList, Search, LifeBuoy } from 'lucide-react';
+import { ShieldCheck, Lock, Target, Handshake, EyeOff, Calculator, Users, Clock, ClipboardList, Search, LifeBuoy } from 'lucide-react';
 import { IconCircle } from '@/components/marketing/IconCircle';
 import { Reveal } from '@/components/marketing/Reveal';
 import { revealDelay } from '@/components/marketing/revealDelay';
@@ -8,6 +8,7 @@ import { ExpandableSellerForm } from '@/components/marketing/ExpandableSellerFor
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { CONTABILIDADE } from '@/lib/campaigns/contabilidade';
+import { StickyBookBar } from '@/components/marketing/StickyBookBar';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -21,6 +22,12 @@ const BOOK_BUTTON_CLASS =
 // Same sections as /sell-side, with succession copy for gabinete owners.
 export default async function ContabilidadePage() {
   const t = await getTranslations('contabilidade');
+
+  const callFacts = [
+    { icon: Clock, label: t('callFacts.duration') },
+    { icon: Lock, label: t('callFacts.confidential') },
+    { icon: ShieldCheck, label: t('callFacts.noObligation') },
+  ];
 
   const whyUs = [
     { icon: Lock, label: t('whyUs.item1Label'), desc: t('whyUs.item1Desc') },
@@ -64,6 +71,7 @@ export default async function ContabilidadePage() {
             {t('hero.sub')}
           </p>
           <a
+            id="hero-book"
             href={CONTABILIDADE.bookHref}
             target="_blank"
             rel="noopener"
@@ -72,7 +80,15 @@ export default async function ContabilidadePage() {
           >
             {t('bookCall')}
           </a>
-          <p style={revealDelay(4)} className="mt-4 text-[13px] text-[var(--color-muted)]">{t('hero.note')}</p>
+          {/* What the call involves, right under the button */}
+          <ul style={revealDelay(4)} className="stagger-fade mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] font-medium text-[var(--color-muted)]">
+            {callFacts.map(({ icon: Icon, label }, i) => (
+              <li key={label} style={{ '--fade-i': i } as React.CSSProperties} className="flex items-center gap-1.5">
+                <Icon size={15} strokeWidth={1.75} aria-hidden="true" className="text-[var(--color-accent)]" />
+                {label}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -188,6 +204,13 @@ export default async function ContabilidadePage() {
           />
         </div>
       </section>
+
+      <StickyBookBar
+        href={CONTABILIDADE.bookHref}
+        label={t('bookCall')}
+        heroTargetId="hero-book"
+        closingTargetId="enquiry"
+      />
     </>
   );
 }

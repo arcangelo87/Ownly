@@ -1213,6 +1213,11 @@
       "headingEmphasis": "sem compromisso.",
       "formLink": "Prefere escrever? Preencha o formulário",
       "note": "Entraremos em contacto pessoalmente dentro de dias."
+    },
+    "callFacts": {
+      "duration": "30 minutos",
+      "confidential": "Confidencial",
+      "noObligation": "Sem compromisso"
     }
   }
 }
