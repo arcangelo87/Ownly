@@ -15,9 +15,11 @@ export interface Step2Data {
 
 interface SellerStep2Props {
   onComplete: (data: Step2Data) => void;
+  // Short-form mode (campaign pages): every question can be left blank.
+  optional?: boolean;
 }
 
-export function SellerStep2({ onComplete }: SellerStep2Props) {
+export function SellerStep2({ onComplete, optional = false }: SellerStep2Props) {
   const t = useTranslations('sellerSearch.step2');
 
   const [priorities, setPriorities] = useState<string[]>([]);
@@ -39,6 +41,7 @@ export function SellerStep2({ onComplete }: SellerStep2Props) {
 
   function validate(): boolean {
     const next: { priorities?: string; timeline?: string } = {};
+    if (optional) return true;
     if (priorities.length === 0) next.priorities = t('errors.prioritiesRequired');
     if (!timeline) next.timeline = t('errors.timelineRequired');
     setErrors(next);

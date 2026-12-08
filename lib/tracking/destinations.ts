@@ -8,11 +8,11 @@ export const BOOKING_URL = 'https://calendar.app.google/W2M3UXRgGjbAGSuF9';
 export const DEFAULT_LANDING_PATH = '/pt/sell-side';
 
 // Landing path for `to=page`, per campaign. Unknown campaigns use DEFAULT_LANDING_PATH.
-// Switch the accounting campaigns to /pt/contabilidade once that page exists.
 export const CAMPAIGN_LANDING_PATHS: Readonly<Record<string, string>> = {
-  'acc-lt500k-first': '/pt/sell-side',
-  'acc-lt500k-fu': '/pt/sell-side',
+  'acc-lt500k-first': '/pt/contabilidade',
+  'acc-lt500k-fu': '/pt/contabilidade',
   'web-sell-side': '/pt/sell-side',
+  'web-contabilidade': '/pt/contabilidade',
 };
 
 export function resolveTarget(to: string | null | undefined): ClickTarget {
@@ -29,3 +29,6 @@ export function resolveDestination(campaign: string, target: ClickTarget): strin
 // Website booking button (/sell-side hero, closing section and header).
 // Use a plain <a>, never next/link: Link prefetches, which would log fake clicks.
 export const WEB_SELL_SIDE_BOOK_HREF = '/r/web-sell-side/anon?to=book';
+
+// Booking button on the accounting-firm landing page (/contabilidade). Plain <a> too.
+export const WEB_CONTABILIDADE_BOOK_HREF = '/r/web-contabilidade/anon?to=book';

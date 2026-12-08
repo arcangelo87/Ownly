@@ -13,7 +13,9 @@ describe('resolveDestination', () => {
     expect(resolveDestination('acc-lt500k-first', 'book')).toBe(BOOKING_URL);
   });
   it('sends page to the campaign landing path', () => {
-    expect(resolveDestination('acc-lt500k-fu', 'page')).toBe('/pt/sell-side');
+    expect(resolveDestination('acc-lt500k-first', 'page')).toBe('/pt/contabilidade');
+    expect(resolveDestination('acc-lt500k-fu', 'page')).toBe('/pt/contabilidade');
+    expect(resolveDestination('web-sell-side', 'page')).toBe('/pt/sell-side');
   });
   it.each(['unknown', '__proto__', 'constructor', 'toString', ''])('unknown campaign %j -> default', (c) => {
     expect(resolveDestination(c, 'page')).toBe(DEFAULT_LANDING_PATH);

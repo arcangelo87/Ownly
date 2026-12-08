@@ -24,9 +24,15 @@ interface SellerStep3Props {
   step1: Step1Data;
   step2: Step2Data;
   onComplete: () => void;
+  // Short-form mode (campaign pages): contact details were taken in the first
+  // step, so they are not asked again, every question can be left blank, and
+  // onSave replaces the default insert (it updates the row saved earlier).
+  shortForm?: {
+    onSave: (data: { had_advisor_before: boolean | null; role: string | null; message: string | null }) => Promise<void>;
+  };
 }
 
-export function SellerStep3({ step1, step2, onComplete }: SellerStep3Props) {
+export function SellerStep3({ step1, step2, onComplete, shortForm }: SellerStep3Props) {
   const t = useTranslations('sellerSearch.step3');
 
   const [data, setData] = useState<Step3Data>({
@@ -49,6 +55,7 @@ export function SellerStep3({ step1, step2, onComplete }: SellerStep3Props) {
 
   function validate(): boolean {
     const next: Partial<Record<keyof Step3Data, string>> = {};
+    if (shortForm) return true;
     if (data.had_advisor_before === null) next.had_advisor_before = t('errors.advisorRequired');
     if (!data.role) next.role = t('errors.roleRequired');
     if (!data.email.trim()) next.email = t('errors.emailRequired');
@@ -61,6 +68,24 @@ export function SellerStep3({ step1, step2, onComplete }: SellerStep3Props) {
     e.preventDefault();
     if (!validate()) return;
     setSaving(true);
+    const role = data.role === 'other' && roleOther.trim()
+      ? `other: ${roleOther.trim()}`
+      : data.role || null;
+    if (shortForm) {
+      try {
+        await shortForm.onSave({
+          had_advisor_before: data.had_advisor_before,
+          role,
+          message: data.message.trim() || null,
+        });
+        onComplete();
+      } catch {
+        setErrors({ message: t('errors.saveFailed') });
+      } finally {
+        setSaving(false);
+      }
+      return;
+    }
     try {
       await submitSellerSearch({
         vertical: step1.vertical || null,
@@ -70,9 +95,7 @@ export function SellerStep3({ step1, step2, onComplete }: SellerStep3Props) {
         priorities: step2.priorities.length ? step2.priorities : null,
         timeline: step2.timeline || null,
         had_advisor_before: data.had_advisor_before,
-        role: data.role === 'other' && roleOther.trim()
-          ? `other: ${roleOther.trim()}`
-          : data.role || null,
+        role,
         name: data.name.trim() || null,
         email: data.email.trim(),
         phone: data.phone.trim() || null,
@@ -129,6 +152,7 @@ export function SellerStep3({ step1, step2, onComplete }: SellerStep3Props) {
       </Field>
 
       <div className="border-t border-[var(--color-border)] pt-6 flex flex-col gap-6">
+        {!shortForm && <>
         <Field label={t('name.label')} optional>
           <Input
             type="text"
@@ -155,8 +179,9 @@ export function SellerStep3({ step1, step2, onComplete }: SellerStep3Props) {
             placeholder={t('phone.placeholder')}
           />
         </Field>
+        </>}
 
-        <Field label={t('message.label')} helper={t('message.helper')} optional>
+        <Field label={t('message.label')} helper={t('message.helper')} error={errors.message} optional={!shortForm}>
           <textarea
             value={data.message}
             onChange={(e) => set('message', e.target.value)}
