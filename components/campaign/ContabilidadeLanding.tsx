@@ -14,7 +14,8 @@ const BOOK_BUTTON_CLASS =
 // Body of the accounting-firm landing pages (/contabilidade and
 // /contabilidade-carta). Same content; only the tracked booking link differs,
 // so bookings can be attributed to the channel that brought the visitor.
-export async function ContabilidadeLanding({ bookHref }: { bookHref: string }) {
+// source: stored on form leads (seller_searches.source) to tell the pages apart.
+export async function ContabilidadeLanding({ bookHref, source }: { bookHref: string; source: string }) {
   const t = await getTranslations('contabilidade');
 
   const callFacts = [
@@ -194,7 +195,7 @@ export async function ContabilidadeLanding({ bookHref }: { bookHref: string }) {
             ctaLabel={t('cta.formLink')}
             note={t('cta.note')}
             variant="link"
-            shortForm={{ vertical: 'accounting' }}
+            shortForm={{ vertical: 'accounting', source }}
           />
         </div>
       </section>

@@ -10,5 +10,5 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 // Landing page for the accounting-firm cold emails (noindex, see SITE_PAGES).
 export default function ContabilidadePage() {
-  return <ContabilidadeLanding bookHref={CONTABILIDADE.bookHref} />;
+  return <ContabilidadeLanding bookHref={CONTABILIDADE.bookHref} source="contabilidade" />;
 }

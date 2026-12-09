@@ -9,7 +9,7 @@ interface ExpandableSellerFormProps {
   // 'link' shows the opener as a quiet text link, for when a primary button sits above it.
   variant?: 'button' | 'link';
   // Short form: contact details first, then optional questions (campaign pages).
-  shortForm?: { vertical: string };
+  shortForm?: { vertical: string; source?: string };
 }
 
 export function ExpandableSellerForm({ ctaLabel, note, variant = 'button', shortForm }: ExpandableSellerFormProps) {

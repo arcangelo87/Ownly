@@ -25,6 +25,8 @@ export async function submitSellerSearch(data: SellerSearchInsert) {
 // Short form (campaign pages): save contact details first, then fill in the
 // optional answers on the same seller_searches row, step by step.
 
+// Which landing page a short-form lead came from (seller_searches.source).
+const LEAD_SOURCES = new Set(['contabilidade', 'contabilidade-carta']);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Answers can only be added to a row shortly after it was created.
@@ -35,22 +37,28 @@ export async function startSellerSearch(data: {
   email: string;
   phone: string;
   vertical: string;
+  source?: string;
 }): Promise<string> {
   const name = data.name.trim();
   const email = data.email.trim().toLowerCase();
   if (!name || !EMAIL_RE.test(email)) throw new Error('invalid contact details');
   const supabase = createAdminClient();
-  const { data: row, error } = await supabase
-    .from('seller_searches')
-    .insert({
-      name: name.slice(0, 200),
-      email: email.slice(0, 320),
-      phone: data.phone.trim().slice(0, 50) || null,
-      vertical: data.vertical.slice(0, 50) || null,
-    })
-    .select('id')
-    .single();
-  if (error) throw error;
+  const contact = {
+    name: name.slice(0, 200),
+    email: email.slice(0, 320),
+    phone: data.phone.trim().slice(0, 50) || null,
+    vertical: data.vertical.slice(0, 50) || null,
+  };
+  const source = data.source && LEAD_SOURCES.has(data.source) ? data.source : null;
+  const insert = (values: Record<string, unknown>) =>
+    supabase.from('seller_searches').insert(values).select('id').single();
+  let { data: row, error } = await insert({ ...contact, source });
+  // PGRST204: the source column is not there yet (migration not run). Never lose the lead.
+  if (error?.code === 'PGRST204') {
+    console.error('[seller-search] source column missing, saving without it');
+    ({ data: row, error } = await insert(contact));
+  }
+  if (error || !row) throw error ?? new Error('no row returned');
   return row.id as string;
 }
 

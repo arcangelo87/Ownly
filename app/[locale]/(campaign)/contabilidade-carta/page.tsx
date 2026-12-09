@@ -15,5 +15,5 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ContabilidadeCartaPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (locale !== 'pt') redirect('/en/contabilidade');
-  return <ContabilidadeLanding bookHref={CONTABILIDADE_CARTA.bookHref} />;
+  return <ContabilidadeLanding bookHref={CONTABILIDADE_CARTA.bookHref} source="contabilidade-carta" />;
 }

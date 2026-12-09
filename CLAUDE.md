@@ -80,6 +80,8 @@ Full requirements for each epic are in bottega-product-doc.md.
 - Settings, including the investor line flag (`showInvestorLine`, off by default), live in `lib/campaigns/contabilidade.ts`.
 - `/pt/contabilidade-carta` is the same page for the letter campaign (Portuguese only; `/en/contabilidade-carta` redirects to `/en/contabilidade`). Its booking buttons use `/r/web-contabilidade-carta/anon?to=book`. Both routes render `components/campaign/ContabilidadeLanding.tsx`: edit the content there, never copy it. The header booking link per path is `CAMPAIGN_BOOK_HREFS`.
 - The enquiry form here is the short form (`shortForm` on `ExpandableSellerForm`): step 1 saves name, email and phone to `seller_searches` at once, then the usual questions are optional and update the same row (`startSellerSearch` and `updateSellerSearch` in `app/actions/seller-search.ts`).
+- Short-form leads store the page in `seller_searches.source` (`contabilidade` or `contabilidade-carta`; allowlist `LEAD_SOURCES` in `app/actions/seller-search.ts`). The full form leaves it null.
+- The printed letters carry one QR code for `https://onmanto.com/r/carta-qr/anon` (`CARTA_QR_URL`), which logs a `carta-qr` click and lands on `/pt/contabilidade-carta`. Never rename that campaign or remove it from `CAMPAIGN_LANDING_PATHS`: the codes are on paper.
 
 ---
 
