@@ -20,9 +20,9 @@ const STEP_HEADERS = [
 
 // shortForm: campaign pages. Step 1 asks only name, email and phone and saves
 // the row at once; the usual questions follow as optional steps that update it.
-export function SellerSearchFormEmbed({ shortForm }: { shortForm?: { vertical: string } } = {}) {
+export function SellerSearchFormEmbed({ shortForm }: { shortForm?: { vertical: string; source?: string } } = {}) {
   const t = useTranslations('sellerSearch');
-  if (shortForm) return <ShortSellerSearchForm vertical={shortForm.vertical} />;
+  if (shortForm) return <ShortSellerSearchForm vertical={shortForm.vertical} source={shortForm.source} />;
   return <FullSellerSearchForm t={t} />;
 }
 
@@ -68,7 +68,7 @@ function FullSellerSearchForm({ t }: { t: T }) {
 
 const SHORT_TOTAL_STEPS = 4;
 
-function ShortSellerSearchForm({ vertical }: { vertical: string }) {
+function ShortSellerSearchForm({ vertical, source }: { vertical: string; source?: string }) {
   const t = useTranslations('sellerSearch');
   const [step, setStep] = useState(1);
   const [rowId, setRowId] = useState<string | null>(null);
@@ -77,7 +77,7 @@ function ShortSellerSearchForm({ vertical }: { vertical: string }) {
   const [completed, setCompleted] = useState(false);
 
   async function handleContact(data: ContactData) {
-    setRowId(await startSellerSearch({ ...data, vertical }));
+    setRowId(await startSellerSearch({ ...data, vertical, source }));
     setStep(2);
   }
 

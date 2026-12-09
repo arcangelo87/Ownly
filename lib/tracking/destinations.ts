@@ -14,6 +14,8 @@ export const CAMPAIGN_LANDING_PATHS: Readonly<Record<string, string>> = {
   'web-sell-side': '/pt/sell-side',
   'web-contabilidade': '/pt/contabilidade',
   'web-contabilidade-carta': '/pt/contabilidade-carta',
+  // QR code printed on the letters (one code for all letters, firmId 'anon').
+  'carta-qr': '/pt/contabilidade-carta',
 };
 
 export function resolveTarget(to: string | null | undefined): ClickTarget {
@@ -36,3 +38,6 @@ export const WEB_CONTABILIDADE_BOOK_HREF = '/r/web-contabilidade/anon?to=book';
 
 // Booking button on /pt/contabilidade-carta (letter campaign). Plain <a> too.
 export const WEB_CONTABILIDADE_CARTA_BOOK_HREF = '/r/web-contabilidade-carta/anon?to=book';
+
+// URL encoded in the letter QR code. Changing it breaks the printed codes.
+export const CARTA_QR_URL = 'https://onmanto.com/r/carta-qr/anon';

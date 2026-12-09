@@ -17,6 +17,7 @@ describe('resolveDestination', () => {
     expect(resolveDestination('acc-lt500k-fu', 'page')).toBe('/pt/contabilidade');
     expect(resolveDestination('web-sell-side', 'page')).toBe('/pt/sell-side');
     expect(resolveDestination('web-contabilidade-carta', 'page')).toBe('/pt/contabilidade-carta');
+    expect(resolveDestination('carta-qr', 'page')).toBe('/pt/contabilidade-carta');
   });
   it.each(['unknown', '__proto__', 'constructor', 'toString', ''])('unknown campaign %j -> default', (c) => {
     expect(resolveDestination(c, 'page')).toBe(DEFAULT_LANDING_PATH);
