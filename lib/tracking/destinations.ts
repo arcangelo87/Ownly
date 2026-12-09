@@ -13,6 +13,7 @@ export const CAMPAIGN_LANDING_PATHS: Readonly<Record<string, string>> = {
   'acc-lt500k-fu': '/pt/contabilidade',
   'web-sell-side': '/pt/sell-side',
   'web-contabilidade': '/pt/contabilidade',
+  'web-contabilidade-carta': '/pt/contabilidade-carta',
 };
 
 export function resolveTarget(to: string | null | undefined): ClickTarget {
@@ -32,3 +33,6 @@ export const WEB_SELL_SIDE_BOOK_HREF = '/r/web-sell-side/anon?to=book';
 
 // Booking button on the accounting-firm landing page (/contabilidade). Plain <a> too.
 export const WEB_CONTABILIDADE_BOOK_HREF = '/r/web-contabilidade/anon?to=book';
+
+// Booking button on /pt/contabilidade-carta (letter campaign). Plain <a> too.
+export const WEB_CONTABILIDADE_CARTA_BOOK_HREF = '/r/web-contabilidade-carta/anon?to=book';

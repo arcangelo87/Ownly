@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Logo } from '@/components/ui/Logo';
 import { LanguageSwitcher } from '@/components/marketing/LanguageSwitcher';
 import { availablePaths } from '@/lib/seo/metadata';
-import { CONTABILIDADE } from '@/lib/campaigns/contabilidade';
+import { CampaignHeaderBookLink } from '@/components/campaign/CampaignHeaderBookLink';
 
 // Campaign landing pages (cold email traffic): no site navigation, so the only
 // ways out are the booking button and the form. Logo, language toggle, privacy
@@ -18,6 +18,13 @@ export default function CampaignLayout({ children, params }: { children: React.R
   );
 }
 
+// /contabilidade-carta is Portuguese only; its EN toggle goes to
+// /en/contabilidade-carta, which redirects to the English /contabilidade page.
+function switcherPaths() {
+  const available = availablePaths();
+  return { ...available, en: [...available.en, '/contabilidade-carta'] };
+}
+
 function CampaignHeader() {
   const t = useTranslations('contabilidade');
   return (
@@ -26,17 +33,9 @@ function CampaignHeader() {
         <span className="shrink-0 md:hidden"><Logo width={96} /></span>
         <span className="shrink-0 hidden md:block"><Logo width={135} /></span>
         <div className="ml-auto">
-          <LanguageSwitcher available={availablePaths()} />
+          <LanguageSwitcher available={switcherPaths()} />
         </div>
-        <a
-          href={CONTABILIDADE.bookHref}
-          target="_blank"
-          rel="noopener"
-          className="group relative inline-flex shrink-0 items-center overflow-hidden rounded-[4px] border border-[var(--color-accent)] px-3.5 py-2 md:px-6 md:py-3 text-[13px] md:text-[14px] font-semibold text-[var(--color-accent)] transition-colors duration-300 hover:text-white"
-        >
-          <span className="absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-terracotta)] transition-transform duration-300 group-hover:scale-x-100" />
-          <span className="relative">{t('bookCall')}</span>
-        </a>
+        <CampaignHeaderBookLink label={t('bookCall')} />
       </div>
     </header>
   );
