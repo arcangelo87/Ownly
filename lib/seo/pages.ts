@@ -34,6 +34,8 @@ export const SITE_PAGES: readonly SitePage[] = [
   { path: '/sell', metaKey: 'sell', locales: ['en'], priority: 0.5, changeFrequency: 'monthly' },
   // Landing page for the accounting-firm cold emails. Not linked from the site.
   { path: '/contabilidade', metaKey: 'contabilidade', locales: ['en', 'pt'], priority: 0.5, changeFrequency: 'monthly', experiment: true },
+  // Same page at its own URL for the letter campaign. Portuguese only.
+  { path: '/contabilidade-carta', metaKey: 'contabilidade', locales: ['pt'], priority: 0.5, changeFrequency: 'monthly', experiment: true },
   { path: '/privacy', metaKey: 'privacy', locales: ['en', 'pt'], priority: 0.1, changeFrequency: 'yearly' },
   { path: '/terms', metaKey: 'terms', locales: ['en', 'pt'], priority: 0.1, changeFrequency: 'yearly' },
 ];

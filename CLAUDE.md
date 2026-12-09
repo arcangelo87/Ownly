@@ -78,6 +78,7 @@ Full requirements for each epic are in bottega-product-doc.md.
 - The `(campaign)` layout has no site navigation: logo (not a link), language toggle, booking button; the footer keeps only privacy, terms and LinkedIn. Do not add nav links there.
 - Booking buttons link to `/r/web-contabilidade/anon?to=book` (plain `<a>`, new tab, never `next/link`). `acc-lt500k-first` and `acc-lt500k-fu` `?to=page` clicks land here (`lib/tracking/destinations.ts`).
 - Settings, including the investor line flag (`showInvestorLine`, off by default), live in `lib/campaigns/contabilidade.ts`.
+- `/pt/contabilidade-carta` is the same page for the letter campaign (Portuguese only; `/en/contabilidade-carta` redirects to `/en/contabilidade`). Its booking buttons use `/r/web-contabilidade-carta/anon?to=book`. Both routes render `components/campaign/ContabilidadeLanding.tsx`: edit the content there, never copy it. The header booking link per path is `CAMPAIGN_BOOK_HREFS`.
 - The enquiry form here is the short form (`shortForm` on `ExpandableSellerForm`): step 1 saves name, email and phone to `seller_searches` at once, then the usual questions are optional and update the same row (`startSellerSearch` and `updateSellerSearch` in `app/actions/seller-search.ts`).
 
 ---
