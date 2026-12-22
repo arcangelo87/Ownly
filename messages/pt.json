@@ -933,24 +933,43 @@
   "institutionalBuySide": {
     "hero": {
       "eyebrow": "Para fundos de private equity, family offices e compradores estratégicos",
-      "h1LeadBefore": "Quer crescer por aquisição em",
-      "h1Country1": "Portugal",
-      "h1Country2": "Itália",
-      "h1Country3": "Espanha",
+      "h1LeadBefore": "Quer crescer por aquisição",
       "h1LeadAfter": "?",
       "h1Emphasis": "Nós construímos o seu pipeline.",
       "sub": "As melhores empresas raramente chegam ao mercado. Nós encontramo-las, analisamo-las e apresentamo-las como um pipeline recorrente, não como uma pesquisa pontual.",
       "cta": "Fale connosco sobre o seu mandato",
       "note": "Demora 2 minutos. Respondemos em 48 horas.",
-      "illustration": {
-        "accounting": "Contabilidade",
-        "insurance": "Seguros",
-        "lending": "Crédito",
-        "tourism": "Turismo",
-        "done": "6 setores analisados, prontos para o seu mandato",
-        "aria": "Empresas de contabilidade, seguros, crédito, turismo, indústria e agricultura, cada uma analisada ao passar pelo pipeline",
-        "manufacturing": "Indústria",
-        "farming": "Terra e agricultura"
+      "mantle": {
+        "aria": "Fios que se entrelaçam num manto que passa do proprietário atual para o seguinte",
+        "todaysOwner": "Proprietário atual",
+        "nextOwner": "Próximo proprietário",
+        "note": "Passe o cursor sobre os fios. Setores e regiões meramente ilustrativos."
+      }
+    },
+    "countries": {
+      "portugal": {
+        "phrase": "em Portugal",
+        "regions": "Norte, Porto, Braga, Aveiro, Centro, Coimbra, Lisboa, Setúbal, Alentejo, Algarve, Madeira, Açores"
+      },
+      "italy": {
+        "phrase": "em Itália",
+        "regions": "Lombardia, Véneto, Piemonte, Emília-Romanha, Toscana, Lácio, Campânia, Apúlia, Sicília"
+      },
+      "spain": {
+        "phrase": "em Espanha",
+        "regions": "Madrid, Catalunha, Valência, Andaluzia, Galiza, País Basco"
+      },
+      "france": {
+        "phrase": "em França",
+        "regions": "Île-de-France, Auvergne-Rhône-Alpes, Occitânia, Bretanha, Nova Aquitânia, Provença"
+      },
+      "uk": {
+        "phrase": "no Reino Unido",
+        "regions": "Londres, Sudeste de Inglaterra, Midlands, Noroeste de Inglaterra, Yorkshire, Escócia, País de Gales"
+      },
+      "germany": {
+        "phrase": "na Alemanha",
+        "regions": "Baviera, Baden-Württemberg, Berlim, Hamburgo, Hesse, Saxónia"
       }
     },
     "whyUs": {
@@ -962,41 +981,45 @@
       "item3Label": "Analisado antes de chegar a si",
       "item3Desc": "Cada negócio é verificado face ao seu mandato antes de lhe ser apresentado."
     },
-    "problem": {
-      "heading": "O problema",
-      "item1Label": "Demasiado pequeno para os bancos",
-      "item1Desc": "Negócios desta dimensão raramente chegam aos assessores de M&A tradicionais ou aos bancos de investimento.",
-      "item2Label": "Oportunidades sem qualidade",
-      "item2Desc": "A maioria das oportunidades que chegam não está qualificada ou não está verdadeiramente à venda.",
-      "item3Label": "Pesquisas pontuais",
-      "item3Desc": "A maioria dos assessores trabalha um mandato de cada vez, não um pipeline repetível."
+    "work": {
+      "heading": "Um bom negócio dá trabalho.",
+      "item1Label": "Encontrar",
+      "item1Desc": "Muitas boas empresas não estão anunciadas para venda. É preciso ir ao encontro dos proprietários.",
+      "item2Label": "Analisar",
+      "item2Desc": "O lucro declarado raramente conta a história toda. É preciso normalizar os resultados e verificar a dependência do proprietário.",
+      "item3Label": "Acompanhar",
+      "item3Desc": "Os proprietários decidem com calma. Alguém tem de manter a conversa viva durante meses."
     },
     "howItWorks": {
       "heading": "Como funciona",
-      "badge": "Serviço dedicado",
       "step1Label": "Defina o seu mandato",
       "step1Desc": "Critérios, dimensão, ritmo e os setores onde quer crescer.",
       "step2Label": "Construímos o seu pipeline",
       "step2Desc": "Oportunidades recorrentes e fora de mercado, alinhadas com o seu mandato, não uma pesquisa pontual.",
       "step3Label": "Recebe alvos prontos para due diligence",
-      "step3Desc": "EBITDA normalizado, risco de dependência de pessoas-chave analisado, prontos para avançar rapidamente."
+      "step3Desc": "EBITDA normalizado, risco de dependência de pessoas-chave analisado, prontos para avançar rapidamente.",
+      "progress": "Como funciona · {step} de 3",
+      "sectorsLabel": "Escolha os setores a mostrar",
+      "check1": "Alinhado com o seu mandato",
+      "check2": "Resultados normalizados",
+      "check3": "Risco de pessoas-chave",
+      "note": "Negócios atualmente no nosso marketplace, apresentados para ilustrar o processo.",
+      "emptyTitle": "Sem negócios ativos de momento",
+      "emptyDesc": "Diga-nos o que procura →"
     },
     "faq": {
       "heading": "Perguntas frequentes",
       "q1": "O que faz o Manto por compradores estratégicos?",
       "a1": "Define o seu mandato de aquisição: setores, dimensão, ritmo e geografia. Nós construímos um pipeline recorrente de oportunidades fora de mercado em contabilidade, turismo, crédito e seguros, cada uma analisada e pronta para due diligence antes de chegar a si.",
       "q2": "A quem se destina?",
-      "a2": "A fundos de private equity, family offices e empresas estabelecidas que crescem por aquisição em Portugal, Itália e Espanha. Hoje a nossa cobertura mais profunda é em contabilidade, turismo, crédito e seguros, mas se o seu mandato for noutro setor, fale connosco.",
+      "a2": "A fundos de private equity, family offices e empresas estabelecidas que crescem por aquisição. Hoje a nossa cobertura mais profunda é em Portugal, Itália e Espanha; aceitamos mandatos em toda a Europa. Por setor, conhecemos melhor a contabilidade, o turismo, o crédito e os seguros, mas se o seu mandato for noutro setor, fale connosco.",
       "q3": "Em que se diferencia de um assessor de M&A tradicional?",
-      "a3": "A maioria dos assessores trabalha um mandato de cada vez e ignora negócios abaixo da sua dimensão mínima. Nós especializamo-nos no segmento mais pequeno do mercado e construímos pipelines contínuos, não pesquisas isoladas.",
+      "a3": "Os assessores apresentam-lhe o que têm para vender. Nós apresentamos-lhe o que se enquadra no seu mandato. Encontramos os proprietários, verificamos os resultados e a dependência do proprietário, e mantemos a conversa viva até estarem prontos para vender.",
       "q4": "Quanto custa?",
       "a4": "Depende do mandato. Acordamos os honorários consigo à partida, antes de iniciar qualquer trabalho."
     },
     "cta": {
-      "headingLead": "Construa um pipeline com o Manto em",
-      "headingCountry1": "Portugal",
-      "headingCountry2": "Itália",
-      "headingCountry3": "Espanha",
+      "headingLead": "Construa um pipeline com o Manto",
       "headingAfter": ".",
       "button": "Fale connosco sobre o seu mandato",
       "note": "Entraremos em contacto pessoalmente dentro de poucos dias."
@@ -1012,7 +1035,8 @@
         "insurance": "Seguros",
         "lending": "Crédito",
         "tourism": "Turismo",
-        "farming": "Terra e agricultura"
+        "farming": "Terra e agricultura",
+        "manufacturing": "Indústria"
       }
     }
   },

@@ -1209,23 +1209,42 @@
     "hero": {
       "eyebrow": "For PE firms, family offices and strategic acquirers",
       "h1LeadBefore": "Growing by acquisition in",
-      "h1Country1": "Portugal",
-      "h1Country2": "Italy",
-      "h1Country3": "Spain",
       "h1LeadAfter": "?",
       "h1Emphasis": "We build your pipeline.",
       "sub": "The best businesses rarely come to market. We find them, screen them and bring them to you as a recurring pipeline, not a one-off search.",
       "cta": "Talk to us about your mandate",
       "note": "Takes 2 minutes. We reply within 48 hours.",
-      "illustration": {
-        "accounting": "Accounting",
-        "insurance": "Insurance",
-        "lending": "Lending",
-        "tourism": "Tourism",
-        "done": "6 sectors screened, ready for your mandate",
-        "aria": "Accounting, insurance, lending, tourism, manufacturing and land and farming businesses, each screened as they move through a pipeline",
-        "manufacturing": "Manufacturing",
-        "farming": "Land & Farming"
+      "mantle": {
+        "aria": "Threads weaving into a mantle that passes from today's owner to the next",
+        "todaysOwner": "Today's owner",
+        "nextOwner": "Next owner",
+        "note": "Hover the threads. Sectors and regions are illustrative."
+      }
+    },
+    "countries": {
+      "portugal": {
+        "phrase": "Portugal",
+        "regions": "Norte, Porto, Braga, Aveiro, Centro, Coimbra, Lisboa, Setúbal, Alentejo, Algarve, Madeira, Açores"
+      },
+      "italy": {
+        "phrase": "Italy",
+        "regions": "Lombardy, Veneto, Piedmont, Emilia-Romagna, Tuscany, Lazio, Campania, Puglia, Sicily"
+      },
+      "spain": {
+        "phrase": "Spain",
+        "regions": "Madrid, Catalonia, Valencia, Andalusia, Galicia, Basque Country"
+      },
+      "france": {
+        "phrase": "France",
+        "regions": "Île-de-France, Auvergne-Rhône-Alpes, Occitanie, Brittany, Nouvelle-Aquitaine, Provence"
+      },
+      "uk": {
+        "phrase": "the UK",
+        "regions": "London, South East, Midlands, North West, Yorkshire, Scotland, Wales"
+      },
+      "germany": {
+        "phrase": "Germany",
+        "regions": "Bavaria, Baden-Württemberg, Berlin, Hamburg, Hesse, Saxony"
       }
     },
     "whyUs": {
@@ -1237,41 +1256,45 @@
       "item3Label": "Screened before you see it",
       "item3Desc": "Every deal is checked against your mandate before it reaches you."
     },
-    "problem": {
-      "heading": "The problem",
-      "item1Label": "Too small for the banks",
-      "item1Desc": "Deals this size rarely reach traditional M&A advisors or investment banks.",
-      "item2Label": "Noisy inbound",
-      "item2Desc": "Most inbound opportunities are unqualified or not seriously for sale.",
-      "item3Label": "One-off searches",
-      "item3Desc": "Most advisors run a single mandate, not a repeatable pipeline."
+    "work": {
+      "heading": "A good deal takes work.",
+      "item1Label": "Finding it",
+      "item1Desc": "Many good owners aren't listed for sale. You have to go to them.",
+      "item2Label": "Screening it",
+      "item2Desc": "Reported profit rarely tells the whole story. Earnings need normalizing and owner dependence needs checking.",
+      "item3Label": "Staying with it",
+      "item3Desc": "Owners decide slowly. Someone has to keep the conversation alive for months."
     },
     "howItWorks": {
       "heading": "How it works",
-      "badge": "Concierge mode",
       "step1Label": "Define your mandate",
       "step1Desc": "Criteria, size, pace and the verticals you want to grow in.",
       "step2Label": "We build your pipeline",
       "step2Desc": "Recurring, off-market opportunities matched to your mandate, not a one-off search.",
       "step3Label": "You get diligence-ready targets",
-      "step3Desc": "EBITDA normalized, key-person risk screened, ready to move quickly."
+      "step3Desc": "EBITDA normalized, key-person risk screened, ready to move quickly.",
+      "progress": "How it works · {step} of 3",
+      "sectorsLabel": "Choose the sectors to show",
+      "check1": "Fits your mandate",
+      "check2": "Earnings normalized",
+      "check3": "Key-person risk",
+      "note": "Live listings from our marketplace, shown to illustrate the process.",
+      "emptyTitle": "No live listing right now",
+      "emptyDesc": "Tell us what you are looking for →"
     },
     "faq": {
       "heading": "FAQs",
       "q1": "What does Manto do for strategic buyers?",
       "a1": "You define your acquisition mandate: sectors, size, pace and geography. We build you a recurring pipeline of off-market opportunities in accounting, tourism, lending and insurance, each one screened and diligence-ready before it reaches you.",
       "q2": "Who is this for?",
-      "a2": "Private equity firms, family offices and established companies growing by acquisition in Portugal, Italy and Spain. Our deepest coverage today is accounting, tourism, lending and insurance, but if your mandate is elsewhere, talk to us.",
+      "a2": "Private equity firms, family offices and established companies growing by acquisition. Our deepest coverage today is Portugal, Italy and Spain; we take mandates across Europe. By sector, we know accounting, tourism, lending and insurance best, but if your mandate is elsewhere, talk to us.",
       "q3": "How is this different from a traditional M&A advisor?",
-      "a3": "Most advisors run one mandate at a time and skip deals below their minimum size. We specialize in the smaller end of the market and build ongoing pipelines, not single searches.",
+      "a3": "Advisors send you what they have to sell. We send you what fits your mandate. We find the owners, check earnings and owner dependence, and keep the conversation going until they are ready to sell.",
       "q4": "What does it cost?",
       "a4": "It depends on the mandate. We agree fees with you upfront, before any work begins."
     },
     "cta": {
       "headingLead": "Build a pipeline with Manto in",
-      "headingCountry1": "Portugal",
-      "headingCountry2": "Italy",
-      "headingCountry3": "Spain",
       "headingAfter": ".",
       "button": "Talk to us about your mandate",
       "note": "We'll follow up personally within days."
@@ -1287,7 +1310,8 @@
         "insurance": "Insurance",
         "lending": "Lending",
         "tourism": "Tourism",
-        "farming": "Land & Farming"
+        "farming": "Land & Farming",
+        "manufacturing": "Manufacturing"
       }
     }
   },
