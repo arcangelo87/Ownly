@@ -1,4 +1,4 @@
-import { useTranslations } from 'next-intl';
+import { SECTION_HEADING } from './heading';
 import { NumberedCards } from './NumberedCards';
 import { between } from './random';
 import { ScrollScene } from './ScrollScene';
@@ -14,9 +14,8 @@ const THREADS = Array.from({ length: 60 }, (_, i) => {
   };
 });
 
-// "A good deal takes work": three cards over threads that draw in on scroll
-export function DealWork() {
-  const t = useTranslations('institutionalBuySide.work');
+// The dark green section: numbered cards over threads that draw in on scroll
+export function DealWork({ heading, items }: { heading: string; items: { label: string; desc: string }[] }) {
   return (
     <ScrollScene mode="enter" className="relative overflow-clip bg-[var(--color-accent)] px-6 py-24 lg:py-32">
       <svg aria-hidden="true" viewBox="0 0 1440 700" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full" fill="none">
@@ -32,16 +31,8 @@ export function DealWork() {
         ))}
       </svg>
       <div className="relative mx-auto max-w-6xl">
-        <h2 className="mb-12 text-center font-[family-name:var(--font-serif)] text-[34px] md:text-[48px] lg:mb-16 font-semibold leading-[1.15] tracking-[-0.01em] text-[var(--color-bg)]">
-          {t('heading')}
-        </h2>
-        <NumberedCards
-          items={[
-            { label: t('item1Label'), desc: t('item1Desc') },
-            { label: t('item2Label'), desc: t('item2Desc') },
-            { label: t('item3Label'), desc: t('item3Desc') },
-          ]}
-        />
+        <h2 className={`${SECTION_HEADING} mb-12 lg:mb-16 text-[var(--color-bg)]`}>{heading}</h2>
+        <NumberedCards items={items} />
       </div>
     </ScrollScene>
   );

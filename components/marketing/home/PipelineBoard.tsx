@@ -11,6 +11,16 @@ export interface PipelineLane {
   deal: { title: string; region: string | null; href: string; metrics: { label: string; value: string }[] } | null;
 }
 
+// What differs between the pages that show the board
+export interface PipelineCopy {
+  heading: string;
+  badge?: string;
+  steps: { title: string; desc: string }[];
+  checks: string[];
+  cta: string;
+  ctaHref: string;
+}
+
 // Board geometry in design units, scaled to the window by home.css (--u)
 const TOP = 222;
 const GATES = [310, 390, 470];
@@ -45,7 +55,7 @@ const LANES = LANE_X.map((_, i) => laneGeometry(i));
 // How it works. One set of markup, three layouts (home.css): the three steps
 // alone on phones, the board pinned and drawn by scroll on desktop, and the finished
 // board in flow with reduced motion or in very short windows.
-export function PipelineBoard({ lanes }: { lanes: PipelineLane[] }) {
+export function PipelineBoard({ lanes, copy }: { lanes: PipelineLane[]; copy: PipelineCopy }) {
   const t = useTranslations('institutionalBuySide');
   const [off, setOff] = useState<ReadonlySet<string>>(new Set());
 
@@ -57,8 +67,7 @@ export function PipelineBoard({ lanes }: { lanes: PipelineLane[] }) {
       return next.size === lanes.length ? new Set() : next;
     });
 
-  const steps = ([1, 2, 3] as const).map((n) => ({ title: t(`howItWorks.step${n}Label`), desc: t(`howItWorks.step${n}Desc`) }));
-  const checks = ([1, 2, 3] as const).map((n) => t(`howItWorks.check${n}`));
+  const { heading, badge, steps, checks, cta, ctaHref } = copy;
   const hasDeals = lanes.some((l) => l.deal);
 
   return (
@@ -66,13 +75,15 @@ export function PipelineBoard({ lanes }: { lanes: PipelineLane[] }) {
       <div className="pipe-pin">
         <div className="pipe-stage">
           <h2 id="how-it-works" className="pipe-heading">
-            {t('howItWorks.heading')}
+            {heading}
+            {badge && <span className="pipe-badge">{badge}</span>}
           </h2>
           <ol className="pipe-steps">
             {steps.map(({ title, desc }, i) => (
               <li key={title}>
                 <span className="pipe-progress" aria-hidden="true">
                   {t('howItWorks.progress', { step: i + 1 })}
+                  {badge && ` · ${badge}`}
                 </span>
                 <span className="pipe-number" aria-hidden="true">
                   0{i + 1}
@@ -166,7 +177,7 @@ export function PipelineBoard({ lanes }: { lanes: PipelineLane[] }) {
                   {...(off.has(sector) ? { 'data-off': '' } : {})}
                   {...(deal ? {} : { 'data-empty': '' })}
                 >
-                  <a href={deal ? deal.href : '#enquiry'} {...(deal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                  <a href={deal ? deal.href : ctaHref} {...(deal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                     <span className="pipe-card-sector">{[label, deal?.region].filter(Boolean).join(' · ')}</span>
                     <span className="pipe-card-title">{deal ? deal.title : t('howItWorks.emptyTitle')}</span>
                     {deal ? (
@@ -185,7 +196,7 @@ export function PipelineBoard({ lanes }: { lanes: PipelineLane[] }) {
 
             <p className="pipe-foot">
               {hasDeals && <span>{t('howItWorks.note')} </span>}
-              <a href="#enquiry">{t('hero.cta')} →</a>
+              <a href={ctaHref}>{cta} →</a>
             </p>
           </div>
         </div>

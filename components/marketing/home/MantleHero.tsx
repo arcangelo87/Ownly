@@ -4,20 +4,14 @@ import { useCallback, useMemo, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { RollingWord } from '@/components/marketing/RollingWord';
 import { HOME_COUNTRIES } from './countries';
-import { DESKTOP, MantleCanvas } from './MantleCanvas';
+import { HeroLayout } from './HeroLayout';
+import { DESKTOP } from './MantleCanvas';
 
-const MANTLE_SECTORS = ['accounting', 'insurance', 'lending', 'tourism', 'manufacturing', 'farming'] as const;
-const TAG = 'pointer-events-none absolute text-[13px] uppercase tracking-[0.14em] text-[var(--color-text)]';
-
-// Text over the canvas on desktop, text alone on smaller screens.
-// The copy is plain server-rendered HTML with no entrance animation, so the
-// headline and button work before any script runs. Below desktop width
-// the country does not roll either.
+// Homepage hero. The country in the headline rolls on desktop only.
 export function MantleHero() {
   const t = useTranslations('institutionalBuySide');
   const words = useMemo(() => HOME_COUNTRIES.map((c) => t(`countries.${c}.phrase`)), [t]);
   const regions = useMemo(() => HOME_COUNTRIES.map((c) => t(`countries.${c}.regions`).split(', ')), [t]);
-  const sectors = useMemo(() => MANTLE_SECTORS.map((s) => t(`deals.sectors.${s}`)), [t]);
   const regionsRef = useRef<string[]>(regions[0]);
   const onCountry = useCallback(
     (i: number) => {
@@ -27,36 +21,17 @@ export function MantleHero() {
   );
 
   return (
-    <section className="relative overflow-clip lg:flex lg:min-h-[clamp(520px,calc(100svh-73px),860px)] lg:items-center">
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pt-12 pb-16 md:pt-16 md:pb-20 lg:pointer-events-none lg:pt-12 lg:pb-16">
-        <div className="mantle-copy max-w-[640px] lg:max-w-[min(640px,48vw)]">
-          <p className="text-[12px] lg:text-[13px] uppercase tracking-[0.14em] text-[var(--color-muted)]">{t('hero.eyebrow')}</p>
-          <h1 className="mt-5 mb-6 text-balance font-[family-name:var(--font-serif)] text-[38px] md:text-[52px] lg:text-[clamp(38px,min(6.8svh,4vw),54px)] font-semibold leading-[1.12] tracking-[-0.01em] text-[var(--color-text)]">
-            <span className="block">{t('hero.h1LeadBefore')} </span>
-            <span className="block">
-              <RollingWord words={words} media={DESKTOP} onIndexChange={onCountry} />
-              {t('hero.h1LeadAfter')}{' '}
-            </span>
-            <span className="block italic text-[var(--color-terracotta)]">{t('hero.h1Emphasis')}</span>
-          </h1>
-          <p className="mb-8 max-w-[480px] text-[17px] lg:text-[18px] leading-[1.6] text-[var(--color-muted)]">{t('hero.sub')}</p>
-          <a
-            href="#enquiry"
-            className="pointer-events-auto inline-flex items-center rounded-full bg-[var(--color-text)] px-6 py-4 text-[15px] sm:px-8 sm:py-4.5 sm:text-[16px] font-bold text-[var(--color-bg)] transition-opacity hover:opacity-90"
-          >
-            {t('hero.cta')}
-          </a>
-          <p className="mt-4 text-[13px] text-[var(--color-muted)]">{t('hero.note')}</p>
-        </div>
-      </div>
-      <div className="absolute inset-0 hidden lg:block">
-        <MantleCanvas ariaLabel={t('hero.mantle.aria')} sectors={sectors} regionsRef={regionsRef} />
-        <span className={`${TAG} bottom-4 left-[27%]`}>{t('hero.mantle.todaysOwner')}</span>
-        <span className={`${TAG} top-[6%] left-[62%]`}>{t('hero.mantle.nextOwner')}</span>
-        <span className="pointer-events-none absolute right-6 bottom-4 hidden text-[13px] text-[var(--color-muted)] [@media(hover:hover)]:block motion-reduce:!hidden">
-          {t('hero.mantle.note')}
-        </span>
-      </div>
-    </section>
+    <HeroLayout
+      copy={{ eyebrow: t('hero.eyebrow'), sub: t('hero.sub'), cta: t('hero.cta'), note: t('hero.note') }}
+      ctaHref="#enquiry"
+      regionsRef={regionsRef}
+    >
+      <span className="block">{t('hero.h1LeadBefore')} </span>
+      <span className="block">
+        <RollingWord words={words} media={DESKTOP} onIndexChange={onCountry} />
+        {t('hero.h1LeadAfter')}{' '}
+      </span>
+      <span className="block italic text-[var(--color-terracotta)]">{t('hero.h1Emphasis')}</span>
+    </HeroLayout>
   );
 }

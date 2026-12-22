@@ -1,11 +1,11 @@
 import { getTranslations } from 'next-intl/server';
 import { formatEbitda, formatExactPrice, formatRevenue } from '@/lib/format';
 import { getHomeDeals, HOME_SECTORS } from '@/lib/listings/home-deals';
-import { PipelineBoard, type PipelineLane } from './PipelineBoard';
+import { PipelineBoard, type PipelineCopy, type PipelineLane } from './PipelineBoard';
 
 // "How it works": loads the newest live listing per sector for the board.
 // A sector without one keeps its chip and shows an invitation instead.
-export async function HowItWorks({ locale }: { locale: string }) {
+export async function HowItWorks({ locale, copy }: { locale: string; copy: PipelineCopy }) {
   const t = await getTranslations({ locale, namespace: 'institutionalBuySide' });
   const groups = await getHomeDeals();
 
@@ -28,5 +28,5 @@ export async function HowItWorks({ locale }: { locale: string }) {
     };
   });
 
-  return <PipelineBoard lanes={lanes} />;
+  return <PipelineBoard lanes={lanes} copy={copy} />;
 }

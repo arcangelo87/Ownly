@@ -1,16 +1,17 @@
 import type { CSSProperties } from 'react';
 import { ScrollScene } from './ScrollScene';
 
-// Three numbered cards. On desktop they rise into place one after another as
+// Three or four numbered cards. On desktop they rise into place one after another as
 // the row scrolls up (home.css).
 export function NumberedCards({ items }: { items: { label: string; desc: string }[] }) {
   return (
-    <ScrollScene as="ol" mode="enter" end={0.3} className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-10">
+    <ScrollScene as="ol" mode="enter" end={0.3} className={`grid grid-cols-1 gap-6 ${items.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3 lg:gap-10'}`}>
       {items.map(({ label, desc }, i) => (
         <li
           key={label}
-          style={{ '--rise-i': i } as CSSProperties}
-          className="home-rise rounded-2xl bg-[var(--color-card)] p-7 lg:p-9 text-[var(--color-text)]"
+          // Spread over 0 to 2, so the last card always lands as the scroll ends
+          style={{ '--rise-i': (i * 2) / (items.length - 1) } as CSSProperties}
+          className={`home-rise rounded-2xl bg-[var(--color-card)] p-7 ${items.length === 4 ? '' : 'lg:p-9'} text-[var(--color-text)]`}
         >
           <div aria-hidden="true">
             <div className="h-1 bg-[var(--color-terracotta)]" />
