@@ -5,12 +5,14 @@ import { useEffect, useRef, useState } from 'react';
 interface RollingWordProps {
   words: string[];
   interval?: number;
+  // Told which word is showing, e.g. so the hero canvas can match its labels.
+  onIndexChange?: (index: number) => void;
 }
 
 // Rolls through words in place, easing the width between them. The first word
 // is the only one in the server HTML, so crawlers and screen readers read it.
 // Reduced motion keeps it static.
-export function RollingWord({ words, interval = 2500 }: RollingWordProps) {
+export function RollingWord({ words, interval = 2500, onIndexChange }: RollingWordProps) {
   const [index, setIndex] = useState(0);
   const [animated, setAnimated] = useState(false);
   const [widths, setWidths] = useState<number[]>([]);
@@ -23,9 +25,11 @@ export function RollingWord({ words, interval = 2500 }: RollingWordProps) {
     return () => clearInterval(id);
   }, [words.length, interval]);
 
+  useEffect(() => onIndexChange?.(index), [index, onIndexChange]);
+
   // Measure each word once rendered, so the box can ease between their widths
   // and the text after it stays snug. The padding, offset by the negative
-  // margin, keeps italic overhangs from being clipped.
+  // margin, keeps italic overhangs and descenders from being clipped.
   useEffect(() => {
     if (!animated) return;
     setWidths(wordRefs.current.map((el) => el?.offsetWidth ?? 0));
@@ -35,7 +39,7 @@ export function RollingWord({ words, interval = 2500 }: RollingWordProps) {
 
   return (
     <span
-      className="-mx-[0.1em] inline-grid justify-items-start overflow-hidden transition-[width] duration-500 ease-out"
+      className="-mx-[0.1em] -my-[0.15em] inline-grid justify-items-start overflow-hidden transition-[width] duration-500 ease-out"
       style={widths[index] ? { width: widths[index] } : undefined}
     >
       {words.map((word, i) => {
@@ -53,7 +57,7 @@ export function RollingWord({ words, interval = 2500 }: RollingWordProps) {
               wordRefs.current[i] = el;
             }}
             aria-hidden={i !== 0}
-            className={`[grid-area:1/1] whitespace-nowrap px-[0.1em] transition-[translate,opacity] duration-500 ease-out ${position}`}
+            className={`[grid-area:1/1] whitespace-nowrap px-[0.1em] py-[0.15em] transition-[translate,opacity] duration-500 ease-out ${position}`}
           >
             {word}
           </span>
