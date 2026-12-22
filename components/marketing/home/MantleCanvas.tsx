@@ -13,11 +13,11 @@ interface MantleCanvasProps {
 // The threads are laid out on a W x H board and stretched to the canvas.
 const W = 1440;
 const H = 860;
-// Below this width the canvas sits under the text and shows only the part of
-// the board from CROP_X to the right.
+const threads = 96;
+const points = 90;
+// Below this width the hero hides the canvas.
 export const DESKTOP = '(min-width: 1024px)';
-const CROP_X = 440;
-// The moment shown by the still version (phones, tablets, reduced motion).
+// The moment shown with reduced motion.
 const STILL_AT = 5.2;
 
 function ease(v: number): number {
@@ -57,8 +57,6 @@ export function MantleCanvas({ ariaLabel, sectors, regionsRef }: MantleCanvasPro
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let threads = 0;
-    let points = 0;
     let frame = 0;
     let last = 0;
     let time = 0;
@@ -72,8 +70,7 @@ export function MantleCanvas({ ariaLabel, sectors, regionsRef }: MantleCanvasPro
     let sy = 0;
 
     const draw = (T: number, unravel: number) => {
-      const crop = desktop.matches ? 0 : CROP_X;
-      const kx = width / (W - crop);
+      const kx = width / W;
       const ky = height / H;
       const all: Float32Array[] = [];
       let best = -1;
@@ -101,7 +98,7 @@ export function MantleCanvas({ ariaLabel, sectors, regionsRef }: MantleCanvasPro
             x += (hx - x) * unravel;
             y += (900 - t * 720 - y) * unravel;
           }
-          x = (x - crop) * kx;
+          x = x * kx;
           y *= ky;
           if (force > 0.01 && sx !== null) {
             const dx = x - sx;
@@ -216,10 +213,8 @@ export function MantleCanvas({ ariaLabel, sectors, regionsRef }: MantleCanvasPro
       const box = el.getBoundingClientRect();
       width = box.width;
       height = box.height;
-      const light = !desktop.matches;
-      dpr = Math.min(light ? 1.5 : 2, window.devicePixelRatio || 1);
-      threads = light ? 36 : 96;
-      points = light ? 55 : 90;
+      if (!width) return pause();
+      dpr = Math.min(2, window.devicePixelRatio || 1);
       el.width = Math.round(width * dpr);
       el.height = Math.round(height * dpr);
       if (still()) {

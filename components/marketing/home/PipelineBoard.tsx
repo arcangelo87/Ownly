@@ -42,8 +42,8 @@ function laneGeometry(lane: number) {
 
 const LANES = LANE_X.map((_, i) => laneGeometry(i));
 
-// How it works. One set of markup, three layouts (home.css): a plain list on
-// phones, the board pinned and drawn by scroll on desktop, and the finished
+// How it works. One set of markup, three layouts (home.css): the three steps
+// alone on phones, the board pinned and drawn by scroll on desktop, and the finished
 // board in flow with reduced motion or in very short windows.
 export function PipelineBoard({ lanes }: { lanes: PipelineLane[] }) {
   const t = useTranslations('institutionalBuySide');
@@ -184,7 +184,7 @@ export function PipelineBoard({ lanes }: { lanes: PipelineLane[] }) {
             </ul>
 
             <p className="pipe-foot">
-              {hasDeals && <>{t('howItWorks.note')} </>}
+              {hasDeals && <span>{t('howItWorks.note')} </span>}
               <a href="#enquiry">{t('hero.cta')} →</a>
             </p>
           </div>

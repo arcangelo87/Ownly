@@ -1,5 +1,6 @@
 /* Homepage sections (components/marketing/home). Every base rule is the
-   finished state, and phones and tablets keep it: no scroll motion there.
+   finished state. Phones and tablets have no scroll motion, no mantle and no
+   pipeline board, only the text.
    On desktop, ScrollScene.tsx writes scroll progress to --p (0 to 1) and
    paused one-second animations are scrubbed with a negative delay. Without
    script --p falls back to 1, the finished state. */
@@ -12,7 +13,7 @@
 .home-fall-thread { stroke-dasharray: 1; }
 .home-sweep { stroke-dasharray: 0.3 1; stroke-dashoffset: -0.35; }
 
-/* ── How it works: phones and tablets (plain flow) ── */
+/* ── How it works: phones and tablets (steps only) ── */
 .pipe { padding: 80px 24px; }
 .pipe-stage { max-width: 640px; margin: 0 auto; }
 .pipe-heading {
@@ -24,37 +25,28 @@
   letter-spacing: -0.01em;
   text-align: center;
 }
-.pipe-steps { display: grid; gap: 28px; margin-bottom: 48px; }
+.pipe-steps { display: grid; gap: 28px; margin-bottom: 32px; }
 .pipe-steps h3 { font-size: 20px; font-weight: 600; line-height: 1.3; margin-bottom: 6px; }
 .pipe-steps p { font-size: 16px; line-height: 1.6; color: var(--color-muted); }
 .pipe-number { font-family: var(--font-serif); font-size: 40px; font-weight: 600; font-variant-numeric: lining-nums; line-height: 1.2; color: var(--color-terracotta); }
 .pipe-progress { display: none; }
-.pipe-net { display: none; }
+.pipe-net, .pipe-chips, .pipe-checks, .pipe-cards, .pipe-foot span { display: none; }
 
-.pipe-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .pipe-chip {
-  min-height: 44px;
-  padding: 0 18px;
   border: 1.5px solid var(--color-accent);
   border-radius: 999px;
   background: var(--color-accent);
   color: var(--color-bg);
-  font-size: 15px;
   font-weight: 500;
   cursor: pointer;
 }
 .pipe-chip[aria-pressed='false'] { background: var(--color-bg); color: var(--color-accent); }
 .pipe-chip:focus-visible, .pipe-card a:focus-visible { outline: 3px solid var(--color-terracotta); outline-offset: 3px; }
 
-.pipe-checks { margin: 28px auto; width: fit-content; font-size: 14px; color: var(--color-muted); }
-.pipe-checks li { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
-.pipe-checks li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--color-terracotta); }
-
-.pipe-cards { display: grid; gap: 14px; }
+.pipe-checks { color: var(--color-muted); }
 .pipe-card a {
   display: block;
   height: 100%;
-  padding: 18px 20px;
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-terracotta);
   border-radius: 10px;
@@ -63,7 +55,6 @@
 }
 .pipe-card a:hover { border-color: var(--color-accent); }
 .pipe-card[data-empty] a { border-style: dashed; border-top-width: 1px; }
-.pipe-card[data-off] { display: none; }
 .pipe-card span { display: block; }
 .pipe-card .whitespace-nowrap { display: inline; }
 .pipe-card-sector { font-size: 12px; font-weight: 600; color: var(--color-accent); }
@@ -80,7 +71,7 @@
 }
 .pipe-card-metric { font-size: 13px; line-height: 1.6; }
 .pipe-card-cta { font-size: 13px; color: var(--color-terracotta); }
-.pipe-foot { margin-top: 28px; text-align: center; font-size: 14px; line-height: 1.6; color: var(--color-muted); }
+.pipe-foot { text-align: center; font-size: 15px; line-height: 1.6; color: var(--color-muted); }
 .pipe-foot a { color: var(--color-terracotta); font-weight: 600; }
 
 /* ── How it works: desktop, finished board ── */
@@ -108,7 +99,6 @@
   .pipe-chip { transition: background-color 0.35s, color 0.35s; }
   .pipe-lane, .pipe-card a { transition: opacity 0.35s, filter 0.35s, border-color 0.2s; }
   .pipe-lane[data-off] { opacity: 0.12; filter: grayscale(1); }
-  .pipe-card[data-off] { display: block; }
   .pipe-card[data-off] a { opacity: 0.12; filter: grayscale(1); }
 
   .pipe-chips { display: block; }
@@ -117,22 +107,19 @@
     top: calc(172 * var(--u));
     left: calc((var(--x) - 95) * var(--u));
     width: calc(190 * var(--u));
-    min-height: 0;
     height: max(36px, 46 * var(--u));
     padding: 0 4px;
     font-size: max(13px, 16 * var(--u));
   }
-  .pipe-checks { margin: 0; font-size: max(12px, 13 * var(--u)); }
+  .pipe-checks { display: block; font-size: max(12px, 13 * var(--u)); }
   .pipe-checks li {
     position: absolute;
     left: max(12px, 20 * var(--u));
     top: calc(var(--y) * var(--u));
     transform: translateY(calc(-100% - 2px));
-    padding: 0;
     max-width: calc(130 * var(--u));
     line-height: 1.25;
   }
-  .pipe-checks li::before { content: none; }
 
   .pipe-cards { display: block; }
   .pipe-card {
@@ -146,7 +133,8 @@
   .pipe-card .pipe-card-title { margin: calc(6 * var(--u)) 0; font-size: max(14px, 17 * var(--u)); -webkit-line-clamp: 2; }
   .pipe-card-sector { font-size: max(11px, 12 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pipe-card-metric, .pipe-card-cta { font-size: max(11px, 13 * var(--u)); line-height: 1.5; }
-  .pipe-foot { position: absolute; left: 0; right: 0; top: calc(790 * var(--u)); margin: 0; }
+  .pipe-foot { position: absolute; left: 0; right: 0; top: calc(790 * var(--u)); margin: 0; font-size: 14px; }
+  .pipe-foot span { display: inline; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -7,12 +7,12 @@ import { HOME_COUNTRIES } from './countries';
 import { DESKTOP, MantleCanvas } from './MantleCanvas';
 
 const MANTLE_SECTORS = ['accounting', 'insurance', 'lending', 'tourism', 'manufacturing', 'farming'] as const;
-const TAG = 'pointer-events-none absolute text-[11px] lg:text-[13px] uppercase tracking-[0.14em] text-[var(--color-text)]';
+const TAG = 'pointer-events-none absolute text-[13px] uppercase tracking-[0.14em] text-[var(--color-text)]';
 
-// Text first, canvas behind it on desktop and below it on smaller screens.
+// Text over the canvas on desktop, text alone on smaller screens.
 // The copy is plain server-rendered HTML with no entrance animation, so the
-// headline and button work before any script runs. Below desktop width the
-// whole hero is still: no weaving and no rolling country.
+// headline and button work before any script runs. Below desktop width
+// the country does not roll either.
 export function MantleHero() {
   const t = useTranslations('institutionalBuySide');
   const words = useMemo(() => HOME_COUNTRIES.map((c) => t(`countries.${c}.phrase`)), [t]);
@@ -28,7 +28,7 @@ export function MantleHero() {
 
   return (
     <section className="relative overflow-clip lg:flex lg:min-h-[clamp(520px,calc(100svh-73px),860px)] lg:items-center">
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pt-12 md:pt-16 lg:pointer-events-none lg:pt-12 lg:pb-16">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pt-12 pb-16 md:pt-16 md:pb-20 lg:pointer-events-none lg:pt-12 lg:pb-16">
         <div className="mantle-copy max-w-[640px] lg:max-w-[min(640px,48vw)]">
           <p className="text-[12px] lg:text-[13px] uppercase tracking-[0.14em] text-[var(--color-muted)]">{t('hero.eyebrow')}</p>
           <h1 className="mt-5 mb-6 text-balance font-[family-name:var(--font-serif)] text-[38px] md:text-[52px] lg:text-[clamp(38px,min(6.8svh,4vw),54px)] font-semibold leading-[1.12] tracking-[-0.01em] text-[var(--color-text)]">
@@ -49,11 +49,11 @@ export function MantleHero() {
           <p className="mt-4 text-[13px] text-[var(--color-muted)]">{t('hero.note')}</p>
         </div>
       </div>
-      <div className="relative mt-6 h-[340px] md:h-[420px] lg:absolute lg:inset-0 lg:mt-0 lg:h-auto">
+      <div className="absolute inset-0 hidden lg:block">
         <MantleCanvas ariaLabel={t('hero.mantle.aria')} sectors={sectors} regionsRef={regionsRef} />
-        <span className={`${TAG} right-6 bottom-4 lg:right-auto lg:left-[27%]`}>{t('hero.mantle.todaysOwner')}</span>
-        <span className={`${TAG} top-4 left-6 lg:top-[6%] lg:left-[62%]`}>{t('hero.mantle.nextOwner')}</span>
-        <span className="pointer-events-none absolute right-6 bottom-4 hidden text-[13px] text-[var(--color-muted)] lg:[@media(hover:hover)]:block motion-reduce:!hidden">
+        <span className={`${TAG} bottom-4 left-[27%]`}>{t('hero.mantle.todaysOwner')}</span>
+        <span className={`${TAG} top-[6%] left-[62%]`}>{t('hero.mantle.nextOwner')}</span>
+        <span className="pointer-events-none absolute right-6 bottom-4 hidden text-[13px] text-[var(--color-muted)] [@media(hover:hover)]:block motion-reduce:!hidden">
           {t('hero.mantle.note')}
         </span>
       </div>
