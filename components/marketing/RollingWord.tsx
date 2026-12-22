@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 interface RollingWordProps {
   words: string[];
   interval?: number;
+  // Only roll while this media query matches; otherwise show the first word.
+  media?: string;
   // Told which word is showing, e.g. so the hero canvas can match its labels.
   onIndexChange?: (index: number) => void;
 }
@@ -12,7 +14,7 @@ interface RollingWordProps {
 // Rolls through words in place, easing the width between them. The first word
 // is the only one in the server HTML, so crawlers and screen readers read it.
 // Reduced motion keeps it static.
-export function RollingWord({ words, interval = 2500, onIndexChange }: RollingWordProps) {
+export function RollingWord({ words, interval = 2500, media, onIndexChange }: RollingWordProps) {
   const [index, setIndex] = useState(0);
   const [animated, setAnimated] = useState(false);
   const [widths, setWidths] = useState<number[]>([]);
@@ -20,10 +22,21 @@ export function RollingWord({ words, interval = 2500, onIndexChange }: RollingWo
 
   useEffect(() => {
     if (words.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setAnimated(true);
-    const id = setInterval(() => setIndex((i) => (i + 1) % words.length), interval);
-    return () => clearInterval(id);
-  }, [words.length, interval]);
+    const query = window.matchMedia(media ?? 'all');
+    let id: number | undefined;
+    const apply = () => {
+      window.clearInterval(id);
+      setAnimated(query.matches);
+      if (query.matches) id = window.setInterval(() => setIndex((i) => (i + 1) % words.length), interval);
+      else setIndex(0);
+    };
+    apply();
+    query.addEventListener('change', apply);
+    return () => {
+      window.clearInterval(id);
+      query.removeEventListener('change', apply);
+    };
+  }, [words.length, interval, media]);
 
   useEffect(() => onIndexChange?.(index), [index, onIndexChange]);
 

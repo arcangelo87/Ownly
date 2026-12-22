@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { NumberedCards } from './NumberedCards';
 import { between } from './random';
+import { ScrollScene } from './ScrollScene';
 
 const CLUSTERS = [230, 485, 715, 965, 1205];
 
@@ -17,7 +18,7 @@ const THREADS = Array.from({ length: 60 }, (_, i) => {
 export function DealWork() {
   const t = useTranslations('institutionalBuySide.work');
   return (
-    <section className="home-fall relative overflow-clip bg-[var(--color-accent)] px-6 py-24 lg:py-32">
+    <ScrollScene mode="enter" className="relative overflow-clip bg-[var(--color-accent)] px-6 py-24 lg:py-32">
       <svg aria-hidden="true" viewBox="0 0 1440 700" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full" fill="none">
         {THREADS.map(({ d, lit }, i) => (
           <path
@@ -42,6 +43,6 @@ export function DealWork() {
           ]}
         />
       </div>
-    </section>
+    </ScrollScene>
   );
 }

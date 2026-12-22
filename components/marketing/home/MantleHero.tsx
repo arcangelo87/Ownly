@@ -4,14 +4,15 @@ import { useCallback, useMemo, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { RollingWord } from '@/components/marketing/RollingWord';
 import { HOME_COUNTRIES } from './countries';
-import { MantleCanvas } from './MantleCanvas';
+import { DESKTOP, MantleCanvas } from './MantleCanvas';
 
 const MANTLE_SECTORS = ['accounting', 'insurance', 'lending', 'tourism', 'manufacturing', 'farming'] as const;
 const TAG = 'pointer-events-none absolute text-[11px] lg:text-[13px] uppercase tracking-[0.14em] text-[var(--color-text)]';
 
 // Text first, canvas behind it on desktop and below it on smaller screens.
 // The copy is plain server-rendered HTML with no entrance animation, so the
-// headline and button work before any script runs.
+// headline and button work before any script runs. Below desktop width the
+// whole hero is still: no weaving and no rolling country.
 export function MantleHero() {
   const t = useTranslations('institutionalBuySide');
   const words = useMemo(() => HOME_COUNTRIES.map((c) => t(`countries.${c}.phrase`)), [t]);
@@ -33,7 +34,7 @@ export function MantleHero() {
           <h1 className="mt-5 mb-6 text-balance font-[family-name:var(--font-serif)] text-[38px] md:text-[52px] lg:text-[clamp(38px,min(6.8svh,4vw),54px)] font-semibold leading-[1.12] tracking-[-0.01em] text-[var(--color-text)]">
             <span className="block">{t('hero.h1LeadBefore')} </span>
             <span className="block">
-              <RollingWord words={words} onIndexChange={onCountry} />
+              <RollingWord words={words} media={DESKTOP} onIndexChange={onCountry} />
               {t('hero.h1LeadAfter')}{' '}
             </span>
             <span className="block italic text-[var(--color-terracotta)]">{t('hero.h1Emphasis')}</span>

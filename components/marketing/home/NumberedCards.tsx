@@ -1,9 +1,11 @@
 import type { CSSProperties } from 'react';
+import { ScrollScene } from './ScrollScene';
 
-// Three numbered cards that rise into place on scroll (home.css)
+// Three numbered cards. On desktop they rise into place one after another as
+// the row scrolls up (home.css).
 export function NumberedCards({ items }: { items: { label: string; desc: string }[] }) {
   return (
-    <ol className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-10">
+    <ScrollScene as="ol" mode="enter" end={0.3} className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-10">
       {items.map(({ label, desc }, i) => (
         <li
           key={label}
@@ -20,6 +22,6 @@ export function NumberedCards({ items }: { items: { label: string; desc: string 
           <p className="text-[16px] leading-[1.6] text-[var(--color-muted)]">{desc}</p>
         </li>
       ))}
-    </ol>
+    </ScrollScene>
   );
 }

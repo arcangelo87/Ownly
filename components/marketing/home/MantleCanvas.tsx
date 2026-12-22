@@ -15,11 +15,9 @@ const W = 1440;
 const H = 860;
 // Below this width the canvas sits under the text and shows only the part of
 // the board from CROP_X to the right.
-const DESKTOP = '(min-width: 1024px)';
+export const DESKTOP = '(min-width: 1024px)';
 const CROP_X = 440;
-// Seconds after which the light version (phones, tablets) stops, and the
-// moment the reduced-motion version shows.
-const LIGHT_END = 5.2;
+// The moment shown by the still version (phones, tablets, reduced motion).
 const STILL_AT = 5.2;
 
 function ease(v: number): number {
@@ -32,8 +30,7 @@ function bezier(a: number, b: number, c: number, d: number, t: number): number {
   return m * m * m * a + 3 * m * m * t * b + 3 * m * t * t * c + t * t * t * d;
 }
 
-// Hero illustration: loose threads weave into a mantle. With a mouse on
-// desktop they part around the cursor, the nearest one names a sector and
+// Hero illustration. On desktop loose threads weave into a mantle, part around the cursor, the nearest one names a sector and
 // region, and a double click weaves again. Scrolling unravels them. The loop
 // only runs while the canvas is on screen and the tab is visible.
 export function MantleCanvas({ ariaLabel, sectors, regionsRef }: MantleCanvasProps) {
@@ -54,6 +51,8 @@ export function MantleCanvas({ ariaLabel, sectors, regionsRef }: MantleCanvasPro
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const desktop = window.matchMedia(DESKTOP);
+
+    const still = () => reduced.matches || !desktop.matches;
 
     let width = 0;
     let height = 0;
@@ -195,17 +194,12 @@ export function MantleCanvas({ ariaLabel, sectors, regionsRef }: MantleCanvasPro
         sy += (my - sy) * 0.18;
       }
       force += ((inside ? 1 : 0) - force) * 0.08;
-      if (!desktop.matches) {
-        draw(Math.min(time, LIGHT_END), 0);
-        if (time < LIGHT_END) play();
-        return;
-      }
       draw(time, ease(Math.max(0, -el.getBoundingClientRect().top) / 700));
       play();
     };
 
     const play = () => {
-      if (frame || !onScreen || document.hidden || reduced.matches) return;
+      if (frame || !onScreen || document.hidden || still()) return;
       frame = requestAnimationFrame(tick);
     };
     const pause = () => {
@@ -228,19 +222,19 @@ export function MantleCanvas({ ariaLabel, sectors, regionsRef }: MantleCanvasPro
       points = light ? 55 : 90;
       el.width = Math.round(width * dpr);
       el.height = Math.round(height * dpr);
-      if (reduced.matches) {
+      if (still()) {
         pause();
         inside = false;
         force = 0;
         draw(STILL_AT, 0);
       } else {
-        draw(light ? Math.min(time, LIGHT_END) : time, 0);
+        draw(time, 0);
         resume();
       }
     };
 
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' || !desktop.matches || reduced.matches) return;
+      if (e.pointerType !== 'mouse' || still()) return;
       const box = el.getBoundingClientRect();
       mx = e.clientX - box.left;
       my = e.clientY - box.top;
@@ -250,7 +244,7 @@ export function MantleCanvas({ ariaLabel, sectors, regionsRef }: MantleCanvasPro
       inside = false;
     };
     const onDoubleClick = () => {
-      if (desktop.matches) time = 0;
+      if (!still()) time = 0;
     };
     const onVisibility = () => (document.hidden ? pause() : resume());
 

@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { useTranslations } from 'next-intl';
 import { between, seeded } from './random';
+import { ScrollScene } from './ScrollScene';
 
 export interface PipelineLane {
   sector: string;
@@ -42,21 +43,11 @@ function laneGeometry(lane: number) {
 const LANES = LANE_X.map((_, i) => laneGeometry(i));
 
 // How it works. One set of markup, three layouts (home.css): a plain list on
-// phones, the finished board on desktop, and the same board pinned and drawn
-// by scroll where scroll-driven animations and motion are available.
+// phones, the board pinned and drawn by scroll on desktop, and the finished
+// board in flow with reduced motion or in very short windows.
 export function PipelineBoard({ lanes }: { lanes: PipelineLane[] }) {
   const t = useTranslations('institutionalBuySide');
-  const ref = useRef<HTMLElement>(null);
   const [off, setOff] = useState<ReadonlySet<string>>(new Set());
-
-  // Looping dots only run while the section is on screen
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => el.toggleAttribute('data-live', entry.isIntersecting));
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   // Hiding the last sector brings them all back, so the board is never empty
   const toggle = (sector: string) =>
@@ -71,7 +62,7 @@ export function PipelineBoard({ lanes }: { lanes: PipelineLane[] }) {
   const hasDeals = lanes.some((l) => l.deal);
 
   return (
-    <section ref={ref} aria-labelledby="how-it-works" className="pipe">
+    <ScrollScene mode="pin" aria-labelledby="how-it-works" className="pipe">
       <div className="pipe-pin">
         <div className="pipe-stage">
           <h2 id="how-it-works" className="pipe-heading">
@@ -199,6 +190,6 @@ export function PipelineBoard({ lanes }: { lanes: PipelineLane[] }) {
           </div>
         </div>
       </div>
-    </section>
+    </ScrollScene>
   );
 }
